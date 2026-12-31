@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Fragment, useEffect, useId, useRef } from 'react';
+import React, { Fragment, useEffect, useId, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { track } from '@vercel/analytics';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -128,6 +128,20 @@ function MessageBubble({ message, onContact }: { message: DisplayMessage; onCont
   );
 }
 
+// Matches Tailwind's sm breakpoint.
+const WIDE_SCREEN_QUERY = '(min-width: 640px)';
+
+function subscribeToWideScreen(onChange: () => void) {
+  if (typeof window.matchMedia !== 'function') return () => {};
+  const query = window.matchMedia(WIDE_SCREEN_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function isWideScreen() {
+  return typeof window.matchMedia === 'function' && window.matchMedia(WIDE_SCREEN_QUERY).matches;
+}
+
 function TypingIndicator() {
   return (
     <div className={styles.bubbleAssistant}>
@@ -220,12 +234,16 @@ const ChatBar: React.FC<ChatBarProps> = ({ chat }) => {
     inputRef.current?.focus();
   };
 
+  const isWide = useSyncExternalStore(subscribeToWideScreen, isWideScreen, () => false);
   const atCap = messages.length >= MAX_CHAT_MESSAGES;
   const placeholder = atCap
     ? 'Clear to continue'
     : hasStarted
       ? 'Ask a follow-up...'
-      : 'Ask about my work, or paste a job description';
+      : isWide
+        ? 'Ask about my work, or paste a job description'
+        : // On phones the long version is cut off; the job description chip sits just below.
+          'Ask about my work';
 
   const showPanel = isOpen && hasStarted;
   const showCollapsedHint = hasStarted && !isOpen;
