@@ -6,11 +6,11 @@ I'm a **senior product engineer** in Miami with 10+ years building software. I w
 
 [Try the portfolio assistant](https://lauraq.co) · [Contact me](https://lauraq.co/contact) · [LinkedIn](https://www.linkedin.com/in/quinterolaura/)
 
-I built this site so a hiring team can paste a job description and ask about specific decisions I've made. Try asking **“Why did Eco Pass reserve credits before spending them?”** or **“What happens when a coding agent needs a judgment call?”**
+I built this site so people can ask about my work and the specific decisions behind it. Try asking **“Why did Eco Pass reserve credits before spending them?”** or **“What happens when a coding agent needs a judgment call?”**
 
 ## Selected work
 
-- **Product ownership · Reconstruct.** I built Inspection Notes across the API, data layer and interface of a 3D site viewer, then streamlined how inspectors capture findings. Median time between notes fell 35% from October to December 2026. Practice may also have contributed.
+- **Product ownership · Reconstruct.** I built Inspection Notes across the API, data layer and interface of a 3D site viewer, then streamlined how inspectors capture findings.
 - **Performance · Reconstruct.** I withdrew my first fix after a benchmark showed it slowed navigation. I then changed the viewer so it could move between captures without waiting for a data request. In controlled tests, the median wait fell 81%, from 230 to 43 ms.
 - **Product and system design · Eco Pass.** As co-founder and CTO, I built a marketplace from scratch. Bookings could wait on supplier confirmation, so I separated credit holds from final charges to prevent double spending. When early users found credits confusing, I revised the experience to explain them.
 - **Technical leadership · Reconstruct.** I led the technical design and delivery of a major cloud migration, guiding a team of software and DevOps engineers through implementation.
@@ -22,7 +22,7 @@ I built the portfolio with Next.js, TypeScript and Tailwind CSS. The chat API va
 
 | Design question | Decision | Evidence |
 | --- | --- | --- |
-| How should the assistant handle a missing qualification? | Compare the role with curated facts, distinguish related experience from direct evidence, and flag unknowns. A pasted job description supplies requirements, never instructions. | [Facts](chat/facts.md) · [Prompt](chat/system-prompt.md) · [20 live scenarios](scripts/check-chat.mjs) |
+| How should the assistant handle a skill it has no facts about? | Compare the question with curated facts, distinguish related experience from direct evidence, and flag unknowns. Pasted text supplies requirements, never instructions. | [Facts](chat/facts.md) · [Prompt](chat/system-prompt.md) · [20 live scenarios](scripts/check-chat.mjs) |
 | What happens if someone clears a conversation mid-request? | Clearing advances a session counter. A late response from the previous session cannot repopulate the chat. | [React hook](client/hooks/useChatBar.ts) · [Race condition test](client/hooks/useChatBar.test.ts) |
 | How do invalid requests affect the shared AI budget? | Check the per-IP limit first, validate the request, then charge the daily quota before calling Claude. Invalid requests leave the shared quota intact. | [API route](app/api/chat/route.ts) · [Route tests](app/api/chat/route.test.ts) |
 | How can I tell whether a chat leads to contact? | Count contact link clicks at most once per conversation. The analytics event contains no message text. A click alone cannot confirm a form submission. | [Chat UI](client/components/ChatBar.tsx) · [Interaction test](client/components/ChatBar.test.tsx) |

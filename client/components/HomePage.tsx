@@ -6,9 +6,10 @@ import { useChatBar } from '@/client/hooks/useChatBar';
 import List from './List';
 import ChatBar from './ChatBar';
 import WorkHighlights from './WorkHighlights';
+import Experience from './Experience';
 import styles from '@/client/styles/HomePage.module.css';
 
-export default function Home({ title, subtitle, list }: HomePageProps) {
+export default function Home({ title, subtitle, focus, list }: HomePageProps) {
   const mainRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const chat = useChatBar();
@@ -36,6 +37,7 @@ export default function Home({ title, subtitle, list }: HomePageProps) {
           <p className="font-display text-xl sm:text-2xl text-center tracking-wide mt-1.5 sm:mt-2">
             {subtitle}
           </p>
+          <p className="mt-1 text-sm sm:text-base text-center text-black/70 dark:text-white/70">{focus}</p>
 
           <div id="links" className="inline-block mt-2 sm:mt-2.5">
             <List items={list} isHorizontal={true} />
@@ -51,6 +53,7 @@ export default function Home({ title, subtitle, list }: HomePageProps) {
             disabled={!chat.canSend}
             onAsk={(question) => void chat.sendMessage(question)}
           />
+          <Experience />
         </div>
       </div>
     </main>

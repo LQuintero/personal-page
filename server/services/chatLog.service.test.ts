@@ -200,11 +200,11 @@ describe('classifyReply', () => {
     ["Hmm, I'm not sure about that one — but her projects are fair game!", 'unanswered'],
     ["I stick to Laura’s work here, but you can ask her [here](/contact).", 'redirected'],
     ["That's a little outside my lane, but I can tell you about Laura.", 'redirected'],
-    ['Laura can discuss what’s appropriate in an interview.', 'redirected'],
+    ['Laura can discuss what’s appropriate directly.', 'redirected'],
     ['You can reach Laura [here](/contact).', 'redirected'],
     ["Laura used React at Eco Pass. I don’t have a year count for that one.", 'partial'],
     ["She built Eco Pass. I don't have information on Kafka.", 'partial'],
-    ['She uses PostHog. Laura can discuss her current work in an interview.', 'partial'],
+    ['She uses PostHog. Laura can discuss her current work directly.', 'partial'],
     ['Laura built Eco Pass. Get in touch [here](/contact).', 'answered'],
   ])('classifies %s as %s', (reply, expected) => {
     expect(classifyReply(reply)).toBe(expected);

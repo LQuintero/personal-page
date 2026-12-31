@@ -9,12 +9,10 @@ const HIGHLIGHTS: ReadonlyArray<{
   question: string;
 }> = [
   {
-    metric: '35%',
-    claim: 'less time between inspection notes',
+    claim: 'Inspection notes inside a 3D viewer',
     project: 'Inspection Notes, Reconstruct',
-    detail: "I built inspectors' note capture in a 3D site viewer, from API to UI.",
-    note: 'Median, Oct to Dec 2026. Practice may have helped.',
-    question: 'What changed when time between inspection notes fell 35%?',
+    detail: 'Inspectors record findings where they see them. I built it from API to UI.',
+    question: 'How did Laura build Inspection Notes?',
   },
   {
     claim: 'Coding agents that open draft PRs',

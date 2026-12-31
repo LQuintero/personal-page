@@ -65,7 +65,7 @@ describe('ChatBar composer', () => {
     expect(screen.getByRole('link', { name: 'here' })).toBeTruthy();
   });
 
-  it('sends a pasted job description with its line breaks and counts one contact click', async () => {
+  it('sends pasted text with its line breaks and counts one contact click', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,

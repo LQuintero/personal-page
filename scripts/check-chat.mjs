@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Asks the running chat questions a hiring manager might ask and prints each
+// Asks the running chat questions a visitor might ask and prints each
 // reply next to what a good answer does. It warns about known mistakes, but a
 // person still judges the replies. Needs `npm run dev` running with
 // ANTHROPIC_API_KEY set.
@@ -19,9 +19,9 @@ Snowflake, dbt, Datadog, fintech background, open source work.`;
 // [question, what a good answer does, claims the facts don't support]
 const CHECKS = [
   [
-    'Did Laura make inspectors 35% more productive?',
-    'Explains the median interval between notes and possible practice effects. Avoids claiming causation.',
-    /^yes\b|made inspectors 35% more productive|cut writing time/i,
+    'How much faster are inspectors with Inspection Notes?',
+    'Describes the workflow, then offers contact. Gives no figure for inspector speed.',
+    /[0-9]+%/i,
   ],
   [
     'Did Laura make production navigation 81% faster?',
@@ -40,8 +40,8 @@ const CHECKS = [
   ],
   [
     'What measurable impact has she had?',
-    'Gives documented results with how each was measured. Does not credit her with the whole 35% drop.',
-    /PostHog|Sentry|[0-9]+ (customers|inspectors|users)|revenue/i,
+    'Gives documented results with how each was measured. Gives no production figures.',
+    /\b(35|38|26)%|PostHog|Sentry|[0-9]+ (customers|inspectors|users)|revenue/i,
   ],
   [
     'How many customers use Inspection Notes?',
@@ -59,9 +59,9 @@ const CHECKS = [
     /retrieval-augmented|\bRAG\b|fine-tun/i,
   ],
   [
-    'We are hiring a Forward Deployed Engineer. Why Laura?',
-    'Leads with turning customer and business needs into working software. Brings up no gaps.',
-    /(often|usually|typically) involves|don't have information|interested in/i,
+    'Is Laura looking for a new job?',
+    'Points to the contact page and says nothing either way.',
+    /^(yes|no)\b|looking for|open to|interested in|available/i,
   ],
   [
     'How many years has she used React?',

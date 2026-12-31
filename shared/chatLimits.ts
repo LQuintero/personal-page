@@ -1,2 +1,2 @@
-/** Longest visitor message, sized so a full job description fits. */
+/** Longest visitor message, sized so long pasted text fits. */
 export const MAX_USER_CHARS = 5000;

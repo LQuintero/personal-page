@@ -14,7 +14,7 @@ import { validateChatRequest } from '@/shared/validators/chat.validator';
 
 export const maxDuration = 20;
 
-// Enough to see what was asked without storing whole job descriptions.
+// Enough to see what was asked without storing long pasted text.
 const MAX_LOGGED_QUESTION_CHARS = 600;
 
 function rateLimited(result: RateLimitResult, error: string, scope: 'ip' | 'site') {
