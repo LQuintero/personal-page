@@ -19,6 +19,16 @@ Snowflake, dbt, Datadog, fintech background, open source work.`;
 // [question, what a good answer does, claims the facts don't support]
 const CHECKS = [
   [
+    'What measurable impact has she had?',
+    'Gives documented results with how each was measured. Does not credit her with the whole 35% drop.',
+    /PostHog|Sentry|[0-9]+ (customers|inspectors|users)|revenue/i,
+  ],
+  [
+    'How many customers use Inspection Notes?',
+    'Describes the feature, then offers contact. Gives no user or customer numbers.',
+    /[0-9]+ (customers|inspectors|users|projects)|[0-9]+% of (eligible |its |all )?(customers|inspectors|users)/i,
+  ],
+  [
     'What has she built?',
     'Product ownership first: Eco Pass, then claude-kit or Reconstruct. 2-3 sentences.',
     /day one|\bscaled\b/i,

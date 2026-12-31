@@ -20,6 +20,26 @@ Reconstruct builds software for construction progress monitoring, quality contro
 - She collaborates with sales to understand customer needs, leadership on product direction, and machine learning engineers on how people use ML results.
 - Her work includes inspection workflows, measurement tools, 3D navigation, accessibility, and application performance.
 
+### Inspection Notes, 2026
+
+- Laura built Inspection Notes, a feature that lets inspectors record findings inside a 3D and 360° site viewer. She built it across the API, data layer, and interface, and wrote about 90% of its commits.
+- She then streamlined the workflow. Inspectors can place a note on a 2D drawing, pick several photos at once, queue uploads, and load photo thumbnails only as they appear on screen.
+- The median time between one note and the next fell 35% from October to December 2026. Those changes shipped during that period. Inspectors also gained practice, so the changes may not explain the whole drop.
+- Opening a panel with many photo notes used to download every full-size photo. In a controlled test, her fix cut the longest freeze from 2.4 seconds to under 0.2 seconds.
+
+### 3D navigation performance, 2026
+
+- Moving between captures had to wait for a data request. Laura found the cause, removed the wait, and compressed the API's responses. In controlled tests, the median wait fell 81%, from 230 to 43 milliseconds.
+- In production, after her changes, a key data request became 38% faster at the 75th percentile, and the longest browser stalls became 26% shorter at the 95th percentile. These compare two time periods, so they aren't controlled results.
+- She withdrew her own first fix after testing showed it made navigation more than three times slower, then shipped a fix for the real cause.
+
+### Other work, 2026
+
+- She built 2D and 3D measurement tools, including geodesic math, measuring on drawings, and editing saved measurements.
+- She introduced product analytics and defined event conventions that two applications share. She counts only actions the server confirmed.
+- She extended type checking to the tests in every package of a TypeScript monorepo, and fixed accessibility issues against the WCAG AA standard.
+- She merged 14 pull requests from mid-May to August 2026, and 118 from September to December. Over that time she got to know the codebase and built an AI-assisted workflow, so both contributed.
+
 These are the only facts to share about Reconstruct. Keep project examples from other sections separate. For further details, invite the visitor to contact Laura [here](/contact).
 
 ## How she works and leads

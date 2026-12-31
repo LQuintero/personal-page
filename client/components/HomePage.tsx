@@ -1,6 +1,7 @@
 import { HomePageProps } from '@/client/types/HomePageProps';
 import List from './List';
 import ChatBar from './ChatBar';
+import WorkHighlights from './WorkHighlights';
 import styles from '@/client/styles/HomePage.module.css';
 
 export default function Home({ title, subtitle, list }: HomePageProps) {
@@ -22,6 +23,10 @@ export default function Home({ title, subtitle, list }: HomePageProps) {
 
         <div className={styles.chatSlot}>
           <ChatBar />
+        </div>
+
+        <div className={styles.highlights}>
+          <WorkHighlights />
         </div>
       </div>
     </main>

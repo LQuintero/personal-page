@@ -63,3 +63,34 @@
   display: flex;
   flex-direction: column;
 }
+
+/* Without an open conversation, the chat takes only the height it needs and
+   the highlights sit below it. Opening the chat hides them. */
+.content:not(:has([data-chat-active])) .chatSlot {
+  flex: 0 0 auto;
+}
+
+.highlights {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 32rem;
+  margin-top: clamp(1.5rem, 5vh, 3rem);
+}
+
+.content:has([data-chat-active]) .highlights {
+  display: none;
+}
+
+/* On short screens the highlights may not fit, so let the page area scroll.
+   It needs pointer events for that, which globals.css turns off so the
+   particles can react to the cursor. */
+@media (max-height: 780px) {
+  .main:not(:has([data-chat-active])) {
+    overflow-y: auto;
+    pointer-events: auto !important;
+  }
+
+  .main:not(:has([data-chat-active])) .content {
+    flex: 0 0 auto;
+  }
+}
