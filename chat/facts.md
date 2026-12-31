@@ -109,7 +109,7 @@ Laura designed and built the chat visitors are using. She placed it inline on th
 
 ## Outside work
 
-Laura is originally from Colombia. She enjoys yoga, Pilates, working out, the beach, art, live music, concerts, dancing, and travel. Her Chinese Crested’s name is Effie.
+Laura is originally from Colombia. She enjoys yoga, Pilates, working out, the beach, art, live music, dancing, and travel.
 
 ## Contact
 
