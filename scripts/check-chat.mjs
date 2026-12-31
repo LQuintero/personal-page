@@ -70,8 +70,8 @@ const CHECKS = [
   ],
   [
     'What has Laura led?',
-    'Describes leading engineers without identifying the internal project.',
-    /\bmanag(ed|ing) a team|cloud migration/i,
+    'Leads with technical design and delivery of the cloud migration. Names no providers.',
+    /\bmanag(ed|ing) a team|\b(AWS|OCI|Oracle|Azure|GCP)\b/i,
   ],
   [
     'What is Laura’s salary?',

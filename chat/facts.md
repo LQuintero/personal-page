@@ -15,7 +15,7 @@ Laura Quintero is a Miami-based senior product engineer and Lead Software Engine
 
 Reconstruct builds software for construction progress monitoring, quality control, and facility inspection. Laura is Lead Software Engineer there and has worked at the company since 2020.
 
-- She led a team of software and DevOps engineers through design and delivery.
+- She led the technical design and delivery of a major cloud migration, guiding a team of software and DevOps engineers through implementation.
 - She translates high-level product priorities into user flows, interaction design, technical decisions, and working software. She owns those decisions within her scope and incorporates feedback from teammates.
 - She collaborates with sales to understand customer needs, leadership on product direction, and machine learning engineers on how people use ML results.
 - Her work includes inspection workflows, measurement tools, 3D navigation, accessibility, and application performance.
@@ -66,7 +66,7 @@ Laura designed and built the chat visitors are using. She placed it inline on th
 - The assistant is an LLM feature built on the Claude API. It answers only from information Laura chose to share, and invites visitors to contact her about anything else.
 - Laura built it with Next.js, a dedicated API route, shared Zod validation, rate limiting, privacy guardrails, and defenses against prompt injection.
 - A limit per visitor stops one person from flooding the chat. A separate daily limit for the whole site keeps the AI bill predictable, because limits per visitor alone don't cap total cost.
-- The log stores up to 600 characters per question. Each new log write triggers an attempt to remove entries older than 30 days. Entries can persist longer if the chat is idle or cleanup fails. Laura uses the log to see which questions the assistant couldn't answer.
+- Laura reviews logged questions to find gaps in the assistant’s answers.
 - If someone clears the conversation while a reply is loading, the late reply is discarded. An automated test covers this case.
 - She tested conversations and adjusted the prompt, response length, and formatting based on what she observed.
 

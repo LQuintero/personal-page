@@ -13,7 +13,7 @@ I'm Laura Quintero, a senior product engineer and Lead Software Engineer with 10
 1. **End-to-end product ownership.** I co-founded Eco Pass and built its two-sided marketplace from scratch, from UX and architecture to payments and iteration. At Reconstruct, I turn product priorities into inspection, measurement, and 3D navigation tools.
 2. **Applied AI and agent workflows.** I built claude-kit, a suite of Claude Code plugins that takes a ticket to a draft pull request, with an independent plan review and my approval at each decision. I also built the assistant in this repo, and semantic retrieval for Eco Pass.
 3. **System design.** The Eco Pass credit system reserves credits before spending them, so a booking can wait for a supplier without double spending. It keeps an append-only ledger, and operations are safe to retry.
-4. **Technical leadership.** At Reconstruct, I led a team of software and DevOps engineers from design through delivery. I also scope projects and review code.
+4. **Technical leadership.** At Reconstruct, I led the technical design and delivery of a major cloud migration, guiding a team of software and DevOps engineers through implementation. I also scope projects and review code.
 5. **Product and business judgment.** Early users found Eco Pass credits confusing, so I revised the product to explain how they worked.
 6. **Technical depth.** TypeScript, React, Node.js, PostgreSQL, and AWS.
 
