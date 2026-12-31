@@ -24,8 +24,8 @@ export type ChatLogEntry = {
 
 /**
  * True when the reply is one of the canned "I can't answer that" responses:
- * the fallback mandated by chat/system-prompt.md for knowledge gaps and
- * deny-list questions, or the empty-reply fallback in
+ * the fallback mandated by chat/system-prompt.md for knowledge gaps,
+ * or the empty-reply fallback in
  * chatAssistant.service.ts. Substring match, since the model may append to
  * the canned phrasing.
  */

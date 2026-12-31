@@ -7,10 +7,10 @@ const DEFAULT_MODEL = 'claude-haiku-4-5-20251001';
 // A backstop, not the primary control on answer length — that's the
 // "Length" section in chat/system-prompt.md. This just guarantees a
 // runaway answer can't get too long even if the model ignores that
-// instruction; 300 tokens is generous enough that a well-behaved answer
+// instruction; 600 tokens is generous enough that a well-behaved answer
 // should rarely hit it (an abrupt mid-sentence cutoff is worse than a
 // slightly-too-long answer, so don't set this too tight).
-const MAX_TOKENS = 300;
+const MAX_TOKENS = 600;
 const REQUEST_TIMEOUT_MS = 15_000;
 
 function getModel(): string {

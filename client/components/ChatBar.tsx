@@ -4,9 +4,12 @@ import React, { Fragment, useEffect, useId, useRef } from 'react';
 import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { MAX_USER_CHARS } from '@/shared/chatLimits';
 import { MAX_CHAT_MESSAGES, useChatBar } from '@/client/hooks/useChatBar';
 import type { DisplayMessage } from '@/client/hooks/useChatBar';
 import SuggestedQuestions from './SuggestedQuestions';
+
+const JOB_PROMPT = 'How does Laura fit this role?\n\n';
 
 // Style constants - update these in one place to change styles across the chat bar.
 // Neutral tones use black/white at low opacity so they read correctly in both
@@ -18,14 +21,14 @@ const styles = {
   // viewport height so only the transcript scrolls — never the page.
   root: 'w-full min-w-0 h-full min-h-0 flex flex-col',
   row:
-    'pointer-events-auto flex shrink-0 items-center gap-2 min-w-0 w-full rounded-full pl-5 pr-2 py-2 ' +
+    'pointer-events-auto flex shrink-0 items-center gap-2 min-w-0 w-full rounded-[1.75rem] pl-5 pr-2 py-2 ' +
     'bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 ' +
     'focus-within:border-[#41b390]/60 transition-colors',
   // min-w-0 lets the flex child shrink below its content width — without it,
   // long typed text (or even the placeholder on narrow phones) forces the
   // composer row wider than the viewport and the page scrolls sideways.
   input:
-    'flex-1 min-w-0 bg-transparent border-none outline-none text-base sm:text-sm ' +
+    'flex-1 min-w-0 resize-none bg-transparent border-none outline-none text-base sm:text-sm ' +
     'text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400',
   sendButton:
     'w-8 h-8 flex-shrink-0 rounded-full bg-[#41b390] text-white flex items-center justify-center ' +
@@ -34,7 +37,7 @@ const styles = {
     'max-w-[85%] min-w-0 break-words bg-black/5 dark:bg-white/10 text-gray-900 dark:text-gray-100 ' +
     'text-sm rounded-lg rounded-bl-sm px-3 py-2',
   bubbleUser:
-    'max-w-[85%] min-w-0 break-words bg-[#41b390] text-white text-sm rounded-lg rounded-br-sm px-3 py-2 ml-auto',
+    'max-w-[85%] max-h-48 min-w-0 overflow-y-auto whitespace-pre-wrap break-words bg-[#41b390] text-white text-sm rounded-lg rounded-br-sm px-3 py-2 ml-auto',
   footer: 'pointer-events-auto mt-2 shrink-0 text-xs text-gray-500 dark:text-gray-400 text-center',
   panel:
     'pointer-events-auto mt-3 flex flex-1 min-h-0 flex-col overflow-hidden rounded-2xl ' +
@@ -150,7 +153,7 @@ const ChatBar: React.FC = () => {
 
   const titleId = useId();
   const threadRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -178,6 +181,18 @@ const ChatBar: React.FC = () => {
     void sendMessage();
   };
 
+  // Enter sends and Shift+Enter adds a line. Skip while an IME is composing.
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    void sendMessage();
+  };
+
+  const startJobPrompt = () => {
+    setInput(JOB_PROMPT);
+    inputRef.current?.focus();
+  };
+
   const atCap = messages.length >= MAX_CHAT_MESSAGES;
   const placeholder = atCap
     ? 'Clear to continue'
@@ -191,16 +206,17 @@ const ChatBar: React.FC = () => {
   return (
     <div className={styles.root} data-chat-active={showPanel ? '' : undefined}>
       <form onSubmit={handleSubmit} className={styles.row}>
-        <input
+        <textarea
           ref={inputRef}
-          type="text"
+          rows={input.length > 50 || input.includes('\n') ? 4 : 1}
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
           onFocus={() => {
             if (hasStarted) openChat();
           }}
           placeholder={placeholder}
-          maxLength={600}
+          maxLength={MAX_USER_CHARS}
           disabled={isLoading}
           readOnly={atCap}
           className={styles.input}
@@ -222,6 +238,7 @@ const ChatBar: React.FC = () => {
         <SuggestedQuestions
           disabled={!canSend || isLoading}
           onSelect={(question) => void sendMessage(question)}
+          onPasteJob={startJobPrompt}
         />
       )}
 
@@ -229,11 +246,11 @@ const ChatBar: React.FC = () => {
         <div
           id={titleId}
           role="region"
-          aria-label="Chat with Laura"
+          aria-label="Ask Laura's AI"
           className={styles.panel}
         >
           <div className={styles.panelHeader}>
-            <h2 className={styles.panelTitle}>Chat with Laura</h2>
+            <h2 className={styles.panelTitle}>Ask Laura&apos;s AI</h2>
             <button
               type="button"
               className={styles.collapseButton}
@@ -249,7 +266,7 @@ const ChatBar: React.FC = () => {
             className={styles.thread}
             role="log"
             aria-live="polite"
-            aria-label="Chat with Laura"
+            aria-label="Ask Laura's AI"
           >
             {messages.map((message) => (
               <MessageBubble key={message.id} message={message} />

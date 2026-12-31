@@ -4,17 +4,18 @@ This is the portfolio assistant’s only source of facts about Laura. Use exampl
 
 ## Who Laura is
 
-Laura Quintero is a Miami-based senior product engineer. She works across product discovery, UX, system design, and full-stack implementation. She co-founded Eco Pass, where she built a marketplace and designed how credits move through checkout. She also built claude-kit, a set of AI tools she uses daily to plan, implement, and review software changes.
+Laura Quintero is a Miami-based product engineer and Lead Software Engineer at Reconstruct. She has 10+ years of experience building software and works across product discovery, UX, system design, and full-stack implementation. She co-founded Eco Pass, where she built a marketplace and designed how credits move through checkout. She also built claude-kit, a set of AI tools she uses daily to plan, implement, and review software changes.
 
-- Laura prefers remote-first work. She’s interested in Senior and Staff Product Engineer and Full-Stack Engineer roles, as well as Applied AI Engineer, Agentic Engineer, Forward Deployed Engineer, and Product Builder roles. She values product ownership, technical judgment, and working closely with users.
+- Laura prefers remote-first work. She’s interested in senior, staff, and lead product engineer roles. She values product ownership, technical judgment, and working closely with users.
 - She holds a B.S. in Electrical Engineering from Florida State University.
 - She speaks fluent English and Spanish and is proficient in French.
 - Public profiles include LinkedIn (linkedin.com/in/quinterolaura), GitHub (github.com/LQuintero), and X (x.com/LauraQuintero).
 
 ## Current work at Reconstruct
 
-Reconstruct builds software for construction progress monitoring, quality control, and facility inspection. Laura works on a small engineering team as a product engineer.
+Reconstruct builds software for construction progress monitoring, quality control, and facility inspection. Laura is Lead Software Engineer there and has worked at the company since 2020.
 
+- She led the design and delivery of a major cloud migration, leading a team of software and DevOps engineers.
 - She translates high-level product priorities into user flows, interaction design, technical decisions, and working software. She owns those decisions within her scope and incorporates feedback from teammates.
 - She collaborates with sales to understand customer needs, leadership on product direction, and machine learning engineers on how people use ML results.
 - Her work includes inspection workflows, measurement tools, 3D navigation, accessibility, and application performance.
@@ -91,7 +92,7 @@ Laura designed and built the chat visitors are using. She placed it inline on th
 - Operations Engineer, Roanoke, VA.
 - Built process-control and data-management software for manufacturing systems in a regulated DoD environment using C#, VB.NET, and SQL.
 
-### Trividea Health (formerly Nipro Diagnostics)
+### Trividia Health (formerly Nipro Diagnostics)
 
 - Product Support Engineer, Ft. Lauderdale, FL.
 - Led implementation of a Corrective and Preventive Action (CAPA) system.

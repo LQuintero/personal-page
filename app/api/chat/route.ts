@@ -14,6 +14,9 @@ import { validateChatRequest } from '@/shared/validators/chat.validator';
 
 export const maxDuration = 20;
 
+// Enough to see what was asked without storing whole job descriptions.
+const MAX_LOGGED_QUESTION_CHARS = 600;
+
 function rateLimited(result: RateLimitResult, error: string, scope: 'ip' | 'site') {
   const retryAfter = retryAfterSeconds(result);
   return NextResponse.json(
@@ -74,7 +77,7 @@ export async function POST(request: NextRequest) {
     const lastUserMessage = [...messages].reverse().find((m) => m.role === 'user');
     await logChatMessage({
       ts: new Date().toISOString(),
-      question: lastUserMessage?.content ?? '',
+      question: (lastUserMessage?.content ?? '').slice(0, MAX_LOGGED_QUESTION_CHARS),
       answered: !isNoAnswerResponse(reply),
     });
 

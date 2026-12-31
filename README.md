@@ -12,7 +12,7 @@ My personal site — and a working demo of how I build product. The centerpiece 
 
 Visitors can ask the assistant about my work directly on the homepage. It's built as a real product feature, not a wrapper around an API call:
 
-- **Grounded in a curated facts pack.** The assistant only answers from `chat/facts.md` — information I chose to share. If a fact isn't there, it says so rather than inventing one. Voice, guardrails, and a deny-list live in `chat/system-prompt.md`.
+- **Grounded in a curated facts pack.** The assistant only answers from `chat/facts.md` — information I chose to share. If a fact isn't there, it says so rather than inventing one. Voice and guardrails live in `chat/system-prompt.md`.
 - **Build-time codegen pipeline.** `chat/facts.md` and `chat/system-prompt.md` are the source of truth. A build script (`scripts/build-chat-prompt.mjs`) bundles them into a generated TypeScript constant via npm `prebuild`/`predev` hooks — editing a markdown file is all it takes to change the assistant's knowledge or behavior, with no runtime file reads and no separate build step to remember.
 - **Inline conversation, not a floating bubble.** The chat is a pill input embedded between the title block and social links. The thread grows downward while the header stays fixed — a product decision to make the conversation read as part of the page.
 - **Production concerns handled.** Per-IP rate limiting via Upstash Redis (keyed by the address Vercel sets, separate from the contact form's limiter) plus a site-wide daily cap, shared Zod validation on client and server, prompt-injection resistance, and a frontend safety net that strips stray markdown from responses.
@@ -43,7 +43,7 @@ Full write-up: [docs/CHAT_WIDGET.md](docs/CHAT_WIDGET.md)
 app/          Next.js routes and API handlers (contact, chat)
 chat/         Source of truth for the chat assistant's behavior
   facts.md          The only facts the assistant can draw from
-  system-prompt.md  Voice, guardrails, deny-list
+  system-prompt.md  Voice and guardrails
 client/       React components, hooks, types, and site config
   components/
   hooks/

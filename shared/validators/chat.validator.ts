@@ -1,11 +1,11 @@
 import { z } from 'zod';
+import { MAX_USER_CHARS } from '@/shared/chatLimits';
 
-// User messages are capped at 600 (also enforced in the client input).
+// User messages are capped at MAX_USER_CHARS (also enforced in the client input).
 // Assistant replies can be longer — with the max_tokens cap in
-// chatAssistant.service.ts (300), a reply can still run to ~1200 chars,
+// chatAssistant.service.ts (600), a reply can still run to ~3000 chars,
 // and replies get echoed back in conversation history.
-const MAX_USER_CHARS = 600;
-const MAX_ASSISTANT_CHARS = 2500;
+const MAX_ASSISTANT_CHARS = 4000;
 
 export const chatMessageSchema = z
   .object({
@@ -25,7 +25,7 @@ export const chatMessageSchema = z
         message:
           message.role === 'assistant'
             ? 'Assistant message is too long'
-            : 'Message must be less than 600 characters',
+            : `Message must be ${MAX_USER_CHARS} characters or fewer`,
         path: ['content'],
       });
     }

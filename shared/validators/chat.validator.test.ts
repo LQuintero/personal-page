@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MAX_USER_CHARS } from '@/shared/chatLimits';
 import { validateChatRequest } from './chat.validator';
 
 const validInput = {
@@ -44,27 +45,34 @@ describe('validateChatRequest', () => {
     }
   });
 
-  it('rejects a user message over 600 characters', () => {
+  it('accepts a pasted job description up to the limit', () => {
     const result = validateChatRequest({
-      messages: [{ role: 'user', content: 'a'.repeat(601) }],
+      messages: [{ role: 'user', content: 'a'.repeat(MAX_USER_CHARS) }],
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it('rejects a user message over the limit', () => {
+    const result = validateChatRequest({
+      messages: [{ role: 'user', content: 'a'.repeat(MAX_USER_CHARS + 1) }],
     });
     expect(result.success).toBe(false);
   });
 
-  it('accepts an assistant reply over 600 characters (history echo)', () => {
+  it('accepts a full-length assistant reply (history echo)', () => {
     const result = validateChatRequest({
       messages: [
         { role: 'user', content: 'tell me about laura' },
-        { role: 'assistant', content: 'a'.repeat(900) },
+        { role: 'assistant', content: 'a'.repeat(3000) },
         { role: 'user', content: 'would she be a good product engineer' },
       ],
     });
     expect(result.success).toBe(true);
   });
 
-  it('rejects an assistant reply over 2500 characters', () => {
+  it('rejects an assistant reply over 4000 characters', () => {
     const result = validateChatRequest({
-      messages: [{ role: 'assistant', content: 'a'.repeat(2501) }],
+      messages: [{ role: 'assistant', content: 'a'.repeat(4001) }],
     });
     expect(result.success).toBe(false);
   });
