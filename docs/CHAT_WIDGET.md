@@ -147,13 +147,12 @@ option is the natural upgrade path.
   `handleError` utility as the contact route, so failures never leak
   implementation details to the client.
 
-## Job-fit contact clicks
+## Contact clicks from chat
 
-Vercel Analytics counts "Job fit submitted" and "Job fit contact clicked"
-once each per chat thread using the prefilled job prompt. Clearing starts
-a new thread. Divide clicks by submissions for a directional click-through
-rate. These count conversations, not unique visitors or completed forms.
-Neither event includes message text.
+Vercel Analytics counts "Chat contact clicked" at most once per
+conversation, when a visitor who has sent a message follows a contact link
+in the chat. Clearing starts a new conversation. This counts conversations,
+not unique visitors or completed forms, and never includes message text.
 
 ## Testing
 

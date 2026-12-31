@@ -1,8 +1,5 @@
 'use client';
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPaste } from '@fortawesome/free-solid-svg-icons';
-
 // The work highlights already ask about 0→1 and AI work, so these cover the rest.
 const SUGGESTED_QUESTIONS = [
   "What's Laura's strongest technical work?",
@@ -20,23 +17,14 @@ const styles = {
     'hover:border-black/30 hover:text-gray-900 dark:hover:border-white/35 dark:hover:text-white ' +
     'focus-visible:border-black/30 focus-visible:text-gray-900 dark:focus-visible:border-white/35 dark:focus-visible:text-white ' +
     'focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40',
-  // Pasting a job description starts a different flow, so it carries the accent.
-  jobPill:
-    'max-w-full inline-flex items-center gap-1.5 rounded-full border border-[#24705a]/60 dark:border-[#5ecda3]/60 ' +
-    'bg-[#41b390]/10 px-3 py-1 text-sm leading-tight text-[#24705a] dark:text-[#5ecda3] ' +
-    'transition-[background-color,border-color] duration-150 ' +
-    'hover:border-[#24705a] hover:bg-[#41b390]/20 dark:hover:border-[#5ecda3] ' +
-    'focus-visible:border-[#24705a] focus-visible:bg-[#41b390]/20 dark:focus-visible:border-[#5ecda3] ' +
-    'focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40',
 };
 
 interface SuggestedQuestionsProps {
   disabled?: boolean;
   onSelect: (question: string) => void;
-  onPasteJob: () => void;
 }
 
-export default function SuggestedQuestions({ disabled, onSelect, onPasteJob }: SuggestedQuestionsProps) {
+export default function SuggestedQuestions({ disabled, onSelect }: SuggestedQuestionsProps) {
   return (
     <ul className={styles.list}>
       {SUGGESTED_QUESTIONS.map((question) => (
@@ -51,12 +39,6 @@ export default function SuggestedQuestions({ disabled, onSelect, onPasteJob }: S
           </button>
         </li>
       ))}
-      <li className={styles.item}>
-        <button type="button" className={styles.jobPill} disabled={disabled} onClick={onPasteJob}>
-          <FontAwesomeIcon icon={faPaste} aria-hidden="true" className="text-[0.7rem]" />
-          Paste a job description
-        </button>
-      </li>
     </ul>
   );
 }

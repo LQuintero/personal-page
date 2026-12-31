@@ -10,8 +10,6 @@ import { MAX_CHAT_MESSAGES } from '@/client/hooks/useChatBar';
 import type { DisplayMessage, UseChatBarReturn } from '@/client/hooks/useChatBar';
 import SuggestedQuestions from './SuggestedQuestions';
 
-const JOB_PROMPT = 'How does Laura fit this role?\n\n';
-
 // Style constants - update these in one place to change styles across the chat bar.
 // Neutral tones use black/white at low opacity so they read correctly in both
 // light mode (white/gradient background) and dark mode (near-black background),
@@ -174,22 +172,16 @@ const ChatBar: React.FC<ChatBarProps> = ({ chat }) => {
     sendMessage,
   } = chat;
 
-  // Count each step once per conversation. Never send the job text to analytics.
-  const jobThread = messages.some((m) => m.role === 'user' && m.content.startsWith(JOB_PROMPT));
-  const tracked = useRef({ submitted: false, contacted: false });
+  // Count one contact click per conversation. Never send message text to analytics.
+  const contactTracked = useRef(false);
   useEffect(() => {
-    if (!jobThread) {
-      tracked.current = { submitted: false, contacted: false };
-    } else if (!tracked.current.submitted) {
-      tracked.current.submitted = true;
-      track('Job fit submitted');
-    }
-  }, [jobThread]);
+    if (!hasStarted) contactTracked.current = false;
+  }, [hasStarted]);
 
   function trackContact() {
-    if (!jobThread || tracked.current.contacted) return;
-    tracked.current.contacted = true;
-    track('Job fit contact clicked');
+    if (!hasStarted || contactTracked.current) return;
+    contactTracked.current = true;
+    track('Chat contact clicked');
   }
 
   const titleId = useId();
@@ -229,11 +221,6 @@ const ChatBar: React.FC<ChatBarProps> = ({ chat }) => {
     void sendMessage();
   };
 
-  const startJobPrompt = () => {
-    setInput(JOB_PROMPT);
-    inputRef.current?.focus();
-  };
-
   const isWide = useSyncExternalStore(subscribeToWideScreen, isWideScreen, () => false);
   const atCap = messages.length >= MAX_CHAT_MESSAGES;
   const placeholder = atCap
@@ -242,7 +229,7 @@ const ChatBar: React.FC<ChatBarProps> = ({ chat }) => {
       ? 'Ask a follow-up...'
       : isWide
         ? 'Ask about my work, or paste a job description'
-        : // On phones the long version is cut off; the job description chip sits just below.
+        : // The long version is cut off on phones.
           'Ask about my work';
 
   const showPanel = isOpen && hasStarted;
@@ -284,7 +271,6 @@ const ChatBar: React.FC<ChatBarProps> = ({ chat }) => {
         <SuggestedQuestions
           disabled={!canSend || isLoading}
           onSelect={(question) => void sendMessage(question)}
-          onPasteJob={startJobPrompt}
         />
       )}
 
