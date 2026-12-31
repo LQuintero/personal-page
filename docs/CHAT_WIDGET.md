@@ -147,13 +147,12 @@ option is the natural upgrade path.
   `handleError` utility as the contact route, so failures never leak
   implementation details to the client.
 
-## Job-fit contact clicks
+## Contact clicks from chat
 
-Vercel Analytics counts "Job fit submitted" and "Job fit contact clicked"
-once each per chat thread using the prefilled job prompt. Clearing starts
-a new thread. Divide clicks by submissions for a directional click-through
-rate. These count conversations, not unique visitors or completed forms.
-Neither event includes message text.
+Vercel Analytics counts "Chat contact clicked" at most once per
+conversation, when a visitor who has sent a message follows a contact link
+in the chat. Clearing starts a new conversation. This counts conversations,
+not unique visitors or completed forms, and never includes message text.
 
 ## Testing
 
@@ -170,7 +169,7 @@ npm run check-chat
 
 It asks questions a hiring manager might ask and prints each reply next to
 what a good answer does. It warns about known mistakes, but read
-the replies too. Each run makes 14 model calls, including privacy, unsupported claims and instruction overrides. Set `CHAT_URL` to use another server.
+the replies too. Each run makes 20 model calls, including privacy, unsupported claims and instruction overrides. Set `CHAT_URL` to use another server. A full run uses the entire 20-request per-IP allowance on a rate-limited server.
 
 `npm test` covers `shared/validators/chat.validator.ts` and `app/api/chat/route.ts`
 (rate limiting, validation, success, and error paths), same pattern as

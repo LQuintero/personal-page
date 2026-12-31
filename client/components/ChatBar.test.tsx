@@ -3,9 +3,15 @@ import { createElement } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ChatBar, { renderMessageContent } from './ChatBar';
+import { useChatBar } from '@/client/hooks/useChatBar';
 
 const track = vi.hoisted(() => vi.fn());
 vi.mock('@vercel/analytics', () => ({ track }));
+
+// The home page owns the chat state and passes it in.
+function ChatBarWithState() {
+  return createElement(ChatBar, { chat: useChatBar() });
+}
 
 afterEach(() => {
   track.mockReset();
@@ -42,7 +48,7 @@ describe('ChatBar composer', () => {
       json: async () => ({ ok: true, reply: 'Ask Laura [here](/contact).' }),
     }));
     Element.prototype.scrollTo = vi.fn();
-    render(createElement(ChatBar));
+    render(createElement(ChatBarWithState));
 
     const box = screen.getByRole('textbox');
     fireEvent.change(box, { target: { value: 'Tell me more' } });
@@ -59,7 +65,7 @@ describe('ChatBar composer', () => {
     expect(screen.getByRole('link', { name: 'here' })).toBeTruthy();
   });
 
-  it('prefills a job-fit question and keeps the pasted line breaks', async () => {
+  it('sends a pasted job description with its line breaks and counts one contact click', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
@@ -67,14 +73,10 @@ describe('ChatBar composer', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     Element.prototype.scrollTo = vi.fn();
-    render(createElement(ChatBar));
+    render(createElement(ChatBarWithState));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Paste a job description' }));
     const box = screen.getByRole('textbox') as HTMLTextAreaElement;
-    expect(document.activeElement).toBe(box);
-    expect(fetchMock).not.toHaveBeenCalled();
-
-    fireEvent.change(box, { target: { value: `${box.value}Staff Engineer\nMust know React` } });
+    fireEvent.change(box, { target: { value: 'Staff Engineer\nMust know React' } });
     fireEvent.keyDown(box, { key: 'Enter', shiftKey: true });
     expect(fetchMock).not.toHaveBeenCalled();
 
@@ -84,9 +86,9 @@ describe('ChatBar composer', () => {
     link.addEventListener('click', (event) => event.preventDefault());
     fireEvent.click(link);
     fireEvent.click(link);
-    expect(track.mock.calls).toEqual([['Job fit submitted'], ['Job fit contact clicked']]);
+    expect(track.mock.calls).toEqual([['Chat contact clicked']]);
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).messages[0].content).toBe(
-      'How does Laura fit this role?\n\nStaff Engineer\nMust know React'
+      'Staff Engineer\nMust know React'
     );
   });
 });

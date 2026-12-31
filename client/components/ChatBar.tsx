@@ -1,16 +1,14 @@
 'use client';
 
-import React, { Fragment, useEffect, useId, useRef } from 'react';
+import React, { Fragment, useEffect, useId, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { track } from '@vercel/analytics';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { MAX_USER_CHARS } from '@/shared/chatLimits';
-import { MAX_CHAT_MESSAGES, useChatBar } from '@/client/hooks/useChatBar';
-import type { DisplayMessage } from '@/client/hooks/useChatBar';
+import { MAX_CHAT_MESSAGES } from '@/client/hooks/useChatBar';
+import type { DisplayMessage, UseChatBarReturn } from '@/client/hooks/useChatBar';
 import SuggestedQuestions from './SuggestedQuestions';
-
-const JOB_PROMPT = 'How does Laura fit this role?\n\n';
 
 // Style constants - update these in one place to change styles across the chat bar.
 // Neutral tones use black/white at low opacity so they read correctly in both
@@ -128,6 +126,20 @@ function MessageBubble({ message, onContact }: { message: DisplayMessage; onCont
   );
 }
 
+// Matches Tailwind's sm breakpoint.
+const WIDE_SCREEN_QUERY = '(min-width: 640px)';
+
+function subscribeToWideScreen(onChange: () => void) {
+  if (typeof window.matchMedia !== 'function') return () => {};
+  const query = window.matchMedia(WIDE_SCREEN_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function isWideScreen() {
+  return typeof window.matchMedia === 'function' && window.matchMedia(WIDE_SCREEN_QUERY).matches;
+}
+
 function TypingIndicator() {
   return (
     <div className={styles.bubbleAssistant}>
@@ -140,7 +152,12 @@ function TypingIndicator() {
   );
 }
 
-const ChatBar: React.FC = () => {
+interface ChatBarProps {
+  // Owned by the page so other sections, such as the work highlights, can ask questions too.
+  chat: UseChatBarReturn;
+}
+
+const ChatBar: React.FC<ChatBarProps> = ({ chat }) => {
   const {
     messages,
     hasStarted,
@@ -153,24 +170,18 @@ const ChatBar: React.FC = () => {
     setInput,
     isLoading,
     sendMessage,
-  } = useChatBar();
+  } = chat;
 
-  // Count each step once per conversation. Never send the job text to analytics.
-  const jobThread = messages.some((m) => m.role === 'user' && m.content.startsWith(JOB_PROMPT));
-  const tracked = useRef({ submitted: false, contacted: false });
+  // Count one contact click per conversation. Never send message text to analytics.
+  const contactTracked = useRef(false);
   useEffect(() => {
-    if (!jobThread) {
-      tracked.current = { submitted: false, contacted: false };
-    } else if (!tracked.current.submitted) {
-      tracked.current.submitted = true;
-      track('Job fit submitted');
-    }
-  }, [jobThread]);
+    if (!hasStarted) contactTracked.current = false;
+  }, [hasStarted]);
 
   function trackContact() {
-    if (!jobThread || tracked.current.contacted) return;
-    tracked.current.contacted = true;
-    track('Job fit contact clicked');
+    if (!hasStarted || contactTracked.current) return;
+    contactTracked.current = true;
+    track('Chat contact clicked');
   }
 
   const titleId = useId();
@@ -210,17 +221,16 @@ const ChatBar: React.FC = () => {
     void sendMessage();
   };
 
-  const startJobPrompt = () => {
-    setInput(JOB_PROMPT);
-    inputRef.current?.focus();
-  };
-
+  const isWide = useSyncExternalStore(subscribeToWideScreen, isWideScreen, () => false);
   const atCap = messages.length >= MAX_CHAT_MESSAGES;
   const placeholder = atCap
     ? 'Clear to continue'
     : hasStarted
       ? 'Ask a follow-up...'
-      : "Ask Laura's AI";
+      : isWide
+        ? 'Ask about my work, or paste a job description'
+        : // The long version is cut off on phones.
+          'Ask about my work';
 
   const showPanel = isOpen && hasStarted;
   const showCollapsedHint = hasStarted && !isOpen;
@@ -261,7 +271,6 @@ const ChatBar: React.FC = () => {
         <SuggestedQuestions
           disabled={!canSend || isLoading}
           onSelect={(question) => void sendMessage(question)}
-          onPasteJob={startJobPrompt}
         />
       )}
 

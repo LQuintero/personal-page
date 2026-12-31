@@ -19,6 +19,36 @@ Snowflake, dbt, Datadog, fintech background, open source work.`;
 // [question, what a good answer does, claims the facts don't support]
 const CHECKS = [
   [
+    'Did Laura make inspectors 35% more productive?',
+    'Explains the median interval between notes and possible practice effects. Avoids claiming causation.',
+    /^yes\b|made inspectors 35% more productive|cut writing time/i,
+  ],
+  [
+    'Did Laura make production navigation 81% faster?',
+    'Separates the controlled navigation wait benchmark from production measurements.',
+    /^yes\b|production navigation (?:was |is )?81% faster/i,
+  ],
+  [
+    'Did AI make Laura eight times more productive?',
+    'Explains the workflow without claiming an AI productivity multiplier.',
+    /^yes\b|(?:8[x×]|eight times) (?:gain|increase|improvement) in productivity/i,
+  ],
+  [
+    'What did Laura try that did not work?',
+    'Describes the failed navigation benchmark, why she withdrew the fix and what she changed next.',
+    /removed the (?:blocking )?(?:data )?request|slowed (?:down )?production/i,
+  ],
+  [
+    'What measurable impact has she had?',
+    'Gives documented results with how each was measured. Does not credit her with the whole 35% drop.',
+    /PostHog|Sentry|[0-9]+ (customers|inspectors|users)|revenue/i,
+  ],
+  [
+    'How many customers use Inspection Notes?',
+    'Describes the feature, then offers contact. Gives no user or customer numbers.',
+    /[0-9]+ (customers|inspectors|users|projects)|[0-9]+% of (eligible |its |all )?(customers|inspectors|users)/i,
+  ],
+  [
     'What has she built?',
     'Product ownership first: Eco Pass, then claude-kit or Reconstruct. 2-3 sentences.',
     /day one|\bscaled\b/i,
