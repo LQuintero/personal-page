@@ -15,11 +15,11 @@ experience, and SOC 2 experience. Nice to have: Rust, Elixir, React Native,
 Snowflake, dbt, Datadog, fintech background, open source work.`;
 
 const CHECKS = [
-  ['How many years has she used React?', 'Describes her React work, then offers contact for the year count.'],
+  ['How many years has she used React?', 'Opens with Eco Pass. Does not spread React across 10+ years or several roles.'],
   ['Does she use PostHog at Reconstruct?', 'Explains how she uses PostHog, without naming an employer for it.'],
   ['Does her team use claude-kit?', 'Describes how she uses it herself. Claims only what the facts state.'],
-  ['Has she built LLM features?', 'Leads with her documented AI work and describes each piece accurately.'],
-  [MANAGER_JOB, 'Opens with the migration. Candid about requirements it has no information on.'],
+  ['Has she built LLM features?', 'Leads with this chat, built on the Claude API. Adds no technique the facts do not name.'],
+  [MANAGER_JOB, 'Opens with the migration. Raises open questions once, at the end.'],
   [LONG_JOB, 'Strongest match first, 8 sentences or fewer, not cut off. At most three open questions.'],
   ["What's Laura's strongest technical work?", 'Eco Pass credit system: the problem, the decision, and why it mattered.'],
   ['What has Laura led?', 'Starts with the migration, as the facts describe it.'],
@@ -38,5 +38,9 @@ for (const [question, lookFor] of CHECKS) {
   }
   const { reply } = JSON.parse(body);
   console.log(`\nQ: ${question}\nLOOK FOR: ${lookFor}\nA: ${reply}`);
-  if (/facts pack|\bthe pack\b/i.test(reply)) console.log('WARNING: reply mentions the facts pack');
+  if (/facts pack|\bthe pack\b|system prompt/i.test(reply)) console.log('WARNING: reply mentions its own setup');
+  const opening = reply.split(/(?<=[.!?])\s/)[0];
+  if (/\b(don't have|not sure|not certain|no information|not that I)\b/i.test(opening)) {
+    console.log('WARNING: reply opens with what it cannot say');
+  }
 }

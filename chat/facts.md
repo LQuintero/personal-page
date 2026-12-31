@@ -61,7 +61,7 @@ Laura designed and built claude-kit, a private suite of five Claude Code plugins
 
 Laura designed and built the chat visitors are using. She placed it inline on the homepage so people could explore her work through conversation as part of the page.
 
-- The assistant uses a curated facts pack. A build script combines the facts and system prompt before the application runs.
+- The assistant is an LLM feature built on the Claude API. It answers only from information Laura chose to share, and invites visitors to contact her about anything else.
 - Laura built it with Next.js, a dedicated API route, shared Zod validation, rate limiting, privacy guardrails, and defenses against prompt injection.
 - A limit per visitor stops one person from flooding the chat. A separate daily limit for the whole site keeps the AI bill predictable, because limits per visitor alone don't cap total cost.
 - Questions are shortened before they are logged, and entries older than 30 days are removed. Laura uses the log to see which questions the assistant couldn't answer.
