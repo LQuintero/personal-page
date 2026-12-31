@@ -133,6 +133,36 @@ describe('POST /api/contact', () => {
     expect(checkContactDailyLimit).toHaveBeenCalledTimes(1);
   });
 
+  it('still sends the email when the per-IP check cannot reach Redis', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    checkRateLimit.mockRejectedValue(new Error('redis down'));
+    sendEmail.mockResolvedValue({ success: true });
+
+    const response = await POST(
+      makeRequest({ name: 'Ada', email: 'ada@example.com', message: 'Hello there, world!' })
+    );
+
+    expect(response.status).toBe(200);
+    expect(sendEmail).toHaveBeenCalledTimes(1);
+    expect(checkContactDailyLimit).not.toHaveBeenCalled();
+    expect(consoleError).toHaveBeenCalled();
+    consoleError.mockRestore();
+  });
+
+  it('still sends the email when the daily check cannot reach Redis', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    checkContactDailyLimit.mockRejectedValue(new Error('redis down'));
+    sendEmail.mockResolvedValue({ success: true });
+
+    const response = await POST(
+      makeRequest({ name: 'Ada', email: 'ada@example.com', message: 'Hello there, world!' })
+    );
+
+    expect(response.status).toBe(200);
+    expect(sendEmail).toHaveBeenCalledTimes(1);
+    consoleError.mockRestore();
+  });
+
   it('does not spend the daily cap when the body is not JSON', async () => {
     const response = await POST(
       new NextRequest('http://localhost/api/contact', {

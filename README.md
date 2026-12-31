@@ -86,12 +86,13 @@ npm run dev
 | `CHAT_MODEL`               | No         | Overrides the default chat model                                                                    |
 | `UPSTASH_REDIS_REST_URL`   | Production | Upstash Redis URL for rate limiting (shared by the contact form and chat) and the chat question log |
 | `UPSTASH_REDIS_REST_TOKEN` | Production | Upstash Redis token                                                                                 |
+| `CRON_SECRET`              | Production | Long random string that lets only Vercel call the daily Redis keep-alive                            |
 
 Rate limiting and the chat question log are silently disabled in development if the Upstash variables are not set.
 
 ## Deploy
 
-Deploy to Vercel and set the environment variables in the project settings. The Upstash Redis variables are required in production — API routes will fail at the first request without them. `npm run build` regenerates the chat assistant's prompt bundle automatically (via npm's `prebuild` hook).
+Deploy to Vercel and set the environment variables in the project settings. The Upstash Redis variables are required in production: chat fails without them, and the contact form still sends but without rate limiting. A daily Vercel cron job (`vercel.json`) calls `/api/keep-alive`, which writes to Redis so Upstash doesn't remove a free database for inactivity. It needs `CRON_SECRET`. `npm run build` regenerates the chat assistant's prompt bundle automatically (via npm's `prebuild` hook).
 
 ## Make it your own
 
