@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { HomePageProps } from '@/client/types/HomePageProps';
+import { useChatBar } from '@/client/hooks/useChatBar';
 import List from './List';
 import ChatBar from './ChatBar';
 import WorkHighlights from './WorkHighlights';
@@ -10,6 +11,7 @@ import styles from '@/client/styles/HomePage.module.css';
 export default function Home({ title, subtitle, list }: HomePageProps) {
   const mainRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const chat = useChatBar();
 
   useEffect(() => {
     const main = mainRef.current;
@@ -31,7 +33,7 @@ export default function Home({ title, subtitle, list }: HomePageProps) {
           <h1 className="text-[clamp(1.75rem,7.5vw,3.75rem)] sm:text-6xl font-bold text-center tracking-normal sm:tracking-wide max-w-full text-balance">
             {title}
           </h1>
-          <p className="text-xl sm:text-2xl text-center tracking-wide mt-1.5 sm:mt-2">
+          <p className="font-display text-xl sm:text-2xl text-center tracking-wide mt-1.5 sm:mt-2">
             {subtitle}
           </p>
 
@@ -41,11 +43,14 @@ export default function Home({ title, subtitle, list }: HomePageProps) {
         </div>
 
         <div className={styles.chatSlot}>
-          <ChatBar />
+          <ChatBar chat={chat} />
         </div>
 
         <div className={styles.highlights}>
-          <WorkHighlights />
+          <WorkHighlights
+            disabled={!chat.canSend}
+            onAsk={(question) => void chat.sendMessage(question)}
+          />
         </div>
       </div>
     </main>

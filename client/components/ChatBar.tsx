@@ -6,8 +6,8 @@ import { track } from '@vercel/analytics';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { MAX_USER_CHARS } from '@/shared/chatLimits';
-import { MAX_CHAT_MESSAGES, useChatBar } from '@/client/hooks/useChatBar';
-import type { DisplayMessage } from '@/client/hooks/useChatBar';
+import { MAX_CHAT_MESSAGES } from '@/client/hooks/useChatBar';
+import type { DisplayMessage, UseChatBarReturn } from '@/client/hooks/useChatBar';
 import SuggestedQuestions from './SuggestedQuestions';
 
 const JOB_PROMPT = 'How does Laura fit this role?\n\n';
@@ -140,7 +140,12 @@ function TypingIndicator() {
   );
 }
 
-const ChatBar: React.FC = () => {
+interface ChatBarProps {
+  // Owned by the page so other sections, such as the work highlights, can ask questions too.
+  chat: UseChatBarReturn;
+}
+
+const ChatBar: React.FC<ChatBarProps> = ({ chat }) => {
   const {
     messages,
     hasStarted,
@@ -153,7 +158,7 @@ const ChatBar: React.FC = () => {
     setInput,
     isLoading,
     sendMessage,
-  } = useChatBar();
+  } = chat;
 
   // Count each step once per conversation. Never send the job text to analytics.
   const jobThread = messages.some((m) => m.role === 'user' && m.content.startsWith(JOB_PROMPT));
@@ -220,7 +225,7 @@ const ChatBar: React.FC = () => {
     ? 'Clear to continue'
     : hasStarted
       ? 'Ask a follow-up...'
-      : "Ask Laura's AI";
+      : 'Ask about my work, or paste a job description';
 
   const showPanel = isOpen && hasStarted;
   const showCollapsedHint = hasStarted && !isOpen;

@@ -3,9 +3,15 @@ import { createElement } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ChatBar, { renderMessageContent } from './ChatBar';
+import { useChatBar } from '@/client/hooks/useChatBar';
 
 const track = vi.hoisted(() => vi.fn());
 vi.mock('@vercel/analytics', () => ({ track }));
+
+// The home page owns the chat state and passes it in.
+function ChatBarWithState() {
+  return createElement(ChatBar, { chat: useChatBar() });
+}
 
 afterEach(() => {
   track.mockReset();
@@ -42,7 +48,7 @@ describe('ChatBar composer', () => {
       json: async () => ({ ok: true, reply: 'Ask Laura [here](/contact).' }),
     }));
     Element.prototype.scrollTo = vi.fn();
-    render(createElement(ChatBar));
+    render(createElement(ChatBarWithState));
 
     const box = screen.getByRole('textbox');
     fireEvent.change(box, { target: { value: 'Tell me more' } });
@@ -67,7 +73,7 @@ describe('ChatBar composer', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     Element.prototype.scrollTo = vi.fn();
-    render(createElement(ChatBar));
+    render(createElement(ChatBarWithState));
 
     fireEvent.click(screen.getByRole('button', { name: 'Paste a job description' }));
     const box = screen.getByRole('textbox') as HTMLTextAreaElement;

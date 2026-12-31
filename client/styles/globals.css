@@ -70,6 +70,14 @@ body {
   pointer-events: auto;
 }
 
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
