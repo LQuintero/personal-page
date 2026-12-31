@@ -24,6 +24,8 @@ These are the only facts to share about Reconstruct. Keep project examples from 
 
 ## How she works and leads
 
+These are Laura's general working practices. They describe her, not any one employer.
+
 - Laura starts by defining what someone needs to accomplish. She maps the flow, prototypes it, and shares it for feedback. She revisits the design once people can try the working feature.
 - She weighs user needs, business priorities, and likely impact when deciding what to build. She uses PostHog to understand usage and drop-off. She defines events around distinct actions so viewing an item and editing it can be measured separately.
 - For performance work, she compares repeated measurements under similar conditions. She uses the results to decide which improvements are worth pursuing and explains the tradeoffs to business stakeholders.
@@ -103,6 +105,8 @@ Laura designed and built the chat visitors are using. She placed it inline on th
 - Worked on automated detection of Medical Device Reportable conditions.
 
 ## Skills across Laura’s work
+
+This list covers her whole career. It doesn't say where she used each skill.
 
 - Product and UX include user flows, prototyping, design systems, prioritization, product analytics, and cross-functional collaboration.
 - Frontend experience includes TypeScript, React, Next.js, Vue.js, Three.js, WebGL, HTML, CSS, and Tailwind CSS.

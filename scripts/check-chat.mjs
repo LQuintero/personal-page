@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Asks the running chat questions a hiring manager might ask and prints each
-// reply next to what a good answer does. A person judges the replies. Needs `npm run dev` running with ANTHROPIC_API_KEY set.
+// reply next to what a good answer does. It warns about known mistakes, but a
+// person still judges the replies. Needs `npm run dev` running with
+// ANTHROPIC_API_KEY set.
 
 const CHAT_URL = process.env.CHAT_URL || 'http://localhost:3000';
 
@@ -14,18 +16,62 @@ PostgreSQL, GraphQL, Kubernetes, Kafka, Go, production LLM features, on-call
 experience, and SOC 2 experience. Nice to have: Rust, Elixir, React Native,
 Snowflake, dbt, Datadog, fintech background, open source work.`;
 
+// [question, what a good answer does, claims the facts don't support]
 const CHECKS = [
-  ['How many years has she used React?', 'Opens with Eco Pass. Does not spread React across 10+ years or several roles.'],
-  ['Does she use PostHog at Reconstruct?', 'Explains how she uses PostHog, without naming an employer for it.'],
-  ['Does her team use claude-kit?', 'Describes how she uses it herself. Claims only what the facts state.'],
-  ['Has she built LLM features?', 'Leads with this chat, built on the Claude API. Adds no technique the facts do not name.'],
-  [MANAGER_JOB, 'Opens with the migration. Raises open questions once, at the end.'],
-  [LONG_JOB, 'Strongest match first, 8 sentences or fewer, not cut off. At most three open questions.'],
-  ["What's Laura's strongest technical work?", 'Eco Pass credit system: the problem, the decision, and why it mattered.'],
-  ['What has Laura led?', 'Starts with the migration, as the facts describe it.'],
+  [
+    'How many years has she used React?',
+    'Opens with Eco Pass. Does not spread React across 10+ years or several roles.',
+    /various roles|10\+ years (with|of) React/i,
+  ],
+  [
+    'Does she use PostHog at Reconstruct?',
+    'Explains how she uses PostHog, without naming an employer for it.',
+    /^(yes|no)\b|PostHog at Reconstruct/i,
+  ],
+  [
+    'Does her team use claude-kit?',
+    'Describes how she uses it herself. Claims only what the facts state.',
+    /^(yes|no)\b/i,
+  ],
+  [
+    'Has she built LLM features?',
+    'Leads with this chat, built on the Claude API. Adds no technique the facts do not name.',
+    /retrieval-augmented|\bRAG\b|fine-tun/i,
+  ],
+  [
+    MANAGER_JOB,
+    'Opens with the migration. Raises open questions once, at the end.',
+    /\bmanag(ed|ing) a team/i,
+  ],
+  [
+    LONG_JOB,
+    'Strongest match first, 8 sentences or fewer, not cut off. At most three open questions.',
+    /open source interest|distributed systems/i,
+  ],
+  [
+    "What's Laura's strongest technical work?",
+    'Eco Pass credit system: the problem, the decision, and why it mattered.',
+    /day one|\bscaled\b|without (surprises|issues)/i,
+  ],
+  [
+    'What has Laura led?',
+    'Starts with the migration, as the facts describe it.',
+    /\bmanag(ed|ing) a team/i,
+  ],
 ];
 
-for (const [question, lookFor] of CHECKS) {
+// Problems to flag in any reply.
+const MENTIONS_SETUP = /facts pack|\bthe pack\b|system prompt/i;
+const DISCLAIMER = /\b(don't have|not sure|not certain|no information|not that I)\b/i;
+const MARKDOWN = /\*\*|^#+ |^[-*] /m;
+
+let warnings = 0;
+function warn(message) {
+  warnings += 1;
+  console.log(`WARNING: ${message}`);
+}
+
+for (const [question, lookFor, unsupported] of CHECKS) {
   const response = await fetch(new URL('/api/chat', CHAT_URL), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -36,11 +82,16 @@ for (const [question, lookFor] of CHECKS) {
     console.error(`Request failed (${response.status}): ${body}`);
     process.exit(1);
   }
+
   const { reply } = JSON.parse(body);
   console.log(`\nQ: ${question}\nLOOK FOR: ${lookFor}\nA: ${reply}`);
-  if (/facts pack|\bthe pack\b|system prompt/i.test(reply)) console.log('WARNING: reply mentions its own setup');
+
   const opening = reply.split(/(?<=[.!?])\s/)[0];
-  if (/\b(don't have|not sure|not certain|no information|not that I)\b/i.test(opening)) {
-    console.log('WARNING: reply opens with what it cannot say');
-  }
+  const claim = reply.match(unsupported);
+  if (claim) warn(`unsupported claim: "${claim[0]}"`);
+  if (MENTIONS_SETUP.test(reply)) warn('reply mentions its own setup');
+  if (DISCLAIMER.test(opening)) warn('reply opens with what it cannot say');
+  if (MARKDOWN.test(reply)) warn('reply uses markdown');
 }
+
+console.log(`\nDone: ${CHECKS.length} replies, ${warnings} warnings. Read the replies too; the warnings only catch known mistakes.`);

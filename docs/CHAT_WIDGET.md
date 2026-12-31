@@ -163,8 +163,8 @@ npm run check-chat
 ```
 
 It asks questions a hiring manager might ask and prints each reply next to
-what a good answer does. You judge the replies; it doesn't pass or
-fail them. Each run makes 8 model calls. Set `CHAT_URL` to use another server.
+what a good answer does. It warns about known mistakes, but read
+the replies too. Each run makes 8 model calls. Set `CHAT_URL` to use another server.
 
 `npm test` covers `shared/validators/chat.validator.ts` and `app/api/chat/route.ts`
 (rate limiting, validation, success, and error paths), same pattern as
