@@ -37,7 +37,7 @@ export default function Home({ title, subtitle, focus, list }: HomePageProps) {
           <p className="font-display text-xl sm:text-2xl text-center tracking-wide mt-1.5 sm:mt-2">
             {subtitle}
           </p>
-          <p className="mt-1 text-sm sm:text-base text-center text-black/70 dark:text-white/70">{focus}</p>
+          <p className="mt-1 max-w-2xl text-balance text-sm sm:text-base text-center text-black/70 dark:text-white/70">{focus}</p>
 
           <div id="links" className="inline-block mt-2 sm:mt-2.5">
             <List items={list} isHorizontal={true} />
