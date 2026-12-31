@@ -129,22 +129,20 @@ option is the natural upgrade path.
   graduation year, salary, or similar.
 - **No speculation about current employment or Eco Pass internals**
   beyond what's explicitly in the facts pack.
-- **Grounding**: nothing outside `chat/facts.md` gets stated as fact — the
-  assistant redirects to `/contact` instead of guessing.
+- **Grounding** — The prompt instructs the assistant to use `chat/facts.md`
+  for claims about Laura and redirect unknowns to `/contact`. Check live
+  answers for unsupported claims when the model, facts or prompt change.
 - **Prompt injection resistance**: the system prompt instructs the model
   to ignore instructions embedded in visitor messages.
 - **Rate limiting + input caps**: 20 messages / 5 minutes per IP via
   Upstash, keyed by `x-vercel-forwarded-for` (the address Vercel sets;
   a visitor-supplied `x-forwarded-for` does not mint a new allowance),
-  plus a site-wide cap of 200 messages per 24 hours. The per-IP window
-  stops one visitor. The daily cap is what bounds the Anthropic bill,
-  because a new address would otherwise start a new window. Message
+  plus a site-wide cap of 200 messages per 24 hours. The daily cap limits total requests
+  across addresses. Actual cost depends on model and token usage. Message
   length and conversation length are capped by the shared Zod schema
   and mirrored in the client (12 messages max, Clear to continue).
 - **Monthly spend limit**: set one in the Claude Console under
-  Settings → Billing → Spend limits. The code cap is a few dollars a day if
-  it is hit continuously; the console limit is the hard stop if that
-  code is bypassed or the model price changes.
+  Settings → Billing → Spend limits. Use a provider spending limit alongside the application request limits.
 - **Sanitized errors**: `app/api/chat/route.ts` reuses the same
   `handleError` utility as the contact route, so failures never leak
   implementation details to the client.
