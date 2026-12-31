@@ -155,6 +155,17 @@ option is the natural upgrade path.
 npm test
 ```
 
-Covers `shared/validators/chat.validator.ts` and `app/api/chat/route.ts`
+After changing anything in `chat/`, also check the real replies. With
+`npm run dev` running and `ANTHROPIC_API_KEY` set, run this in a second terminal:
+
+```
+npm run check-chat
+```
+
+It asks the questions most likely to produce an overclaim and prints each
+reply next to what to look for. You judge the replies; it doesn't pass or
+fail them. Each run makes 8 model calls. Set `CHAT_URL` to use another server.
+
+`npm test` covers `shared/validators/chat.validator.ts` and `app/api/chat/route.ts`
 (rate limiting, validation, success, and error paths), same pattern as
 the existing contact form tests.

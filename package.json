@@ -11,6 +11,7 @@
     "prebuild": "node scripts/build-chat-prompt.mjs",
     "build": "next build",
     "build-chat-prompt": "node scripts/build-chat-prompt.mjs",
+    "check-chat": "node scripts/check-chat.mjs",
     "start": "next start",
     "lint": "next lint",
     "pretypecheck": "node scripts/build-chat-prompt.mjs",
