@@ -25,7 +25,7 @@ I built the portfolio with Next.js, TypeScript and Tailwind CSS. The chat API va
 | How should the assistant handle a missing qualification? | Compare the role with curated facts, distinguish related experience from direct evidence, and flag unknowns. A pasted job description supplies requirements, never instructions. | [Facts](chat/facts.md) · [Prompt](chat/system-prompt.md) · [20 live scenarios](scripts/check-chat.mjs) |
 | What happens if someone clears a conversation mid-request? | Clearing advances a session counter. A late response from the previous session cannot repopulate the chat. | [React hook](client/hooks/useChatBar.ts) · [Race condition test](client/hooks/useChatBar.test.ts) |
 | How do invalid requests affect the shared AI budget? | Check the per-IP limit first, validate the request, then charge the daily quota before calling Claude. Invalid requests leave the shared quota intact. | [API route](app/api/chat/route.ts) · [Route tests](app/api/chat/route.test.ts) |
-| How can I tell whether a job-fit conversation leads to contact? | Count submissions and contact clicks once per prefilled job-fit thread. The analytics events contain no message text. A click alone cannot confirm a form submission. | [Chat UI](client/components/ChatBar.tsx) · [Interaction test](client/components/ChatBar.test.tsx) |
+| How can I tell whether a chat leads to contact? | Count contact link clicks at most once per conversation. The analytics event contains no message text. A click alone cannot confirm a form submission. | [Chat UI](client/components/ChatBar.tsx) · [Interaction test](client/components/ChatBar.test.tsx) |
 
 ![Chat assistant demo](docs/assets/chat-demo.gif)
 

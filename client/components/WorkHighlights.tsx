@@ -13,8 +13,8 @@ const HIGHLIGHTS: ReadonlyArray<{
     claim: 'less time between inspection notes',
     project: 'Inspection Notes, Reconstruct',
     detail: "I built inspectors' note capture in a 3D site viewer, from API to UI.",
-    note: 'Median, October to December 2026',
-    question: 'How did Laura cut the time between inspection notes by 35%?',
+    note: 'Median, Oct to Dec 2026. Practice may have helped.',
+    question: 'What changed when time between inspection notes fell 35%?',
   },
   {
     claim: 'Coding agents that open draft PRs',
