@@ -48,7 +48,7 @@ Eco Pass is a two-sided sustainability marketplace connecting consumers with mis
 
 ## Applied AI and developer tools — claude-kit, 2026
 
-Laura designed and built claude-kit, a private suite of five Claude Code plugins with 16 skills and a reviewer subagent. She uses it daily in her engineering work. The workflow takes a ticket to a draft pull request while keeping decisions and final review with Laura.
+Laura designed and built claude-kit, a private suite of five Claude Code plugins with 16 skills and a reviewer subagent. She built it for her own use and uses it daily in her engineering work. The workflow takes a ticket to a draft pull request while keeping decisions and final review with Laura.
 
 - Planning starts with the ticket and the code it affects. A separate reviewer checks the plan against the code with fresh context. It flags decisions for Laura and records which parts of the plan depend on each answer. Unrelated issues stay outside the proposed change.
 - After approval, implementation runs in an isolated Git worktree. It checks types, lint, tests, and whether the diff stays within scope. Automated review checks the change and subsequent fixes. Laura reviews the draft herself before marking it ready.
