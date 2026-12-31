@@ -1,29 +1,43 @@
-const HIGHLIGHTS = [
+// Every card has the same shape: an optional metric, a short claim, the project,
+// one sentence, and an optional note on how the metric was measured.
+const HIGHLIGHTS: ReadonlyArray<{
+  metric?: string;
+  claim: string;
+  project: string;
+  detail: string;
+  note?: string;
+  question: string;
+}> = [
   {
-    result: '35% less time between inspection notes',
+    metric: '35%',
+    claim: 'less time between inspection notes',
     project: 'Inspection Notes, Reconstruct',
-    detail: "I built inspectors' note capture in a 3D site viewer, from API to UI. Median, October to December 2026.",
+    detail: "I built inspectors' note capture in a 3D site viewer, from API to UI.",
+    note: 'Median, October to December 2026',
     question: 'How did Laura cut the time between inspection notes by 35%?',
   },
   {
-    result: 'Coding agents that open draft PRs',
+    claim: 'Coding agents that open draft PRs',
     project: 'claude-kit, Claude Code plugins',
     detail: 'A second agent checks each plan against the code before I approve it.',
     question: "How do Laura's coding agents plan, build and review changes?",
   },
   {
-    result: '81% shorter navigation wait',
+    metric: '81%',
+    claim: 'shorter navigation wait',
     project: '3D navigation, Reconstruct',
-    detail: 'I took a data request off the critical path. Median wait fell from 230 to 43 ms in controlled tests.',
+    detail: 'I took a data request off the critical path.',
+    note: 'Median 230 to 43 ms, controlled tests',
     question: 'How did Laura cut navigation wait in the 3D viewer by 81%?',
   },
   {
-    result: '0→1 marketplace',
+    metric: '0→1',
+    claim: 'marketplace',
     project: 'Eco Pass, co-founder and CTO',
-    detail: 'I built a marketplace with credit holds that prevent double spending while suppliers confirm bookings.',
+    detail: 'Credit holds prevent double spending while suppliers confirm bookings.',
     question: 'Why did Eco Pass reserve credits before spending them?',
   },
-] as const;
+];
 
 const styles = {
   // The cards' padding adds to these gaps; -my-2 keeps the text where it was.
@@ -42,8 +56,11 @@ const styles = {
   arrow:
     'ml-1 inline-block text-black/40 dark:text-white/40 transition-[color,transform] ' +
     'group-hover:translate-x-0.5 group-hover:text-[#24705a] dark:group-hover:text-[#5ecda3]',
-  project: 'mt-0.5 text-xs sm:text-sm leading-snug text-[#24705a] dark:text-[#5ecda3]',
+  // The metric carries the accent; the project is a quiet label under the claim.
+  metric: 'text-[#24705a] dark:text-[#5ecda3]',
+  project: 'mt-1 text-[0.7rem] sm:text-xs font-medium tracking-wide leading-snug text-black/50 dark:text-white/50',
   detail: 'mt-1 text-xs sm:text-sm leading-snug text-black/70 dark:text-white/70',
+  note: 'mt-1 text-[0.7rem] sm:text-xs leading-snug text-black/45 dark:text-white/45',
 };
 
 interface WorkHighlightsProps {
@@ -55,7 +72,7 @@ export default function WorkHighlights({ disabled, onAsk }: WorkHighlightsProps)
   return (
     <section aria-label="Selected work">
       <ul className={styles.list}>
-        {HIGHLIGHTS.map(({ result, project, detail, question }) => (
+        {HIGHLIGHTS.map(({ metric, claim, project, detail, note, question }) => (
           <li key={project} className={styles.card}>
             <h2 className={styles.result}>
               <button
@@ -63,14 +80,20 @@ export default function WorkHighlights({ disabled, onAsk }: WorkHighlightsProps)
                 className={styles.button}
                 disabled={disabled}
                 onClick={() => onAsk(question)}
-                aria-label={`Ask about: ${result}`}
+                aria-label={`Ask about: ${metric ? `${metric} ${claim}` : claim}`}
               >
-                {result}
+                {metric && (
+                  <>
+                    <span className={styles.metric}>{metric}</span>{' '}
+                  </>
+                )}
+                {claim}
                 <span aria-hidden="true" className={styles.arrow}>→</span>
               </button>
             </h2>
             <p className={styles.project}>{project}</p>
             <p className={styles.detail}>{detail}</p>
+            {note && <p className={styles.note}>{note}</p>}
           </li>
         ))}
       </ul>
