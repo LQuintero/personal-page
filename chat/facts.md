@@ -1,198 +1,70 @@
-# Facts Pack — the model's ONLY source of truth
+# Laura Quintero — public facts for lauraq.co
 
-Curated by Laura for a public portfolio. This is the ONLY source of truth for the chat assistant on Laura's portfolio site. If a fact isn't here, the assistant does not know it. Do not invent adoption, revenue, time savings, launch dates, measured outcomes, or responsibilities that are not stated here.
+This is the portfolio assistant’s only source of facts about Laura. Use examples that answer the visitor’s question. If a detail is missing, invite the visitor to ask Laura [here](/contact). Never invent responsibilities, release dates, adoption, revenue, time savings, performance gains, or other outcomes.
 
-## Identity
+## Who Laura is
 
-- Laura Quintero.
-- Product engineer based in Miami with full-stack depth, working across product, UX, architecture, and implementation.
-- Open to product engineer roles and available for freelance work.
-- Based in Miami with a preference for remote work.
-- Studied Electrical Engineering at Florida State University.
-- Languages: fluent English and Spanish, proficient French.
-- Links: LinkedIn (linkedin.com/in/quinterolaura), GitHub (github.com/LQuintero), Twitter/X (x.com/LauraQuintero).
+Laura Quintero is a Miami-based senior product engineer. She works across product discovery, UX, system design, and full-stack implementation. She co-founded Eco Pass, where she built a marketplace and designed how credits move through checkout. She also built claude-kit, a set of AI tools she uses daily to plan, implement, and review software changes.
 
+- Laura prefers remote-first work. She’s interested in Senior and Staff Product Engineer and Full-Stack Engineer roles, as well as Applied AI Engineer, Agentic Engineer, Forward Deployed Engineer, and Product Builder roles. She values product ownership, technical judgment, and working closely with users.
+- She holds a B.S. in Electrical Engineering from Florida State University.
+- She speaks fluent English and Spanish and is proficient in French.
+- Public profiles include LinkedIn (linkedin.com/in/quinterolaura), GitHub (github.com/LQuintero), and X (x.com/LauraQuintero).
 
+## Current work at Reconstruct
 
-## How Laura builds
+Reconstruct builds software for construction progress monitoring, quality control, and facility inspection. Laura works on a small engineering team as a product engineer.
 
-- Starts with what the user needs to accomplish before thinking about implementation.
-- Tries to make products and features intuitive and self-explanatory.
-- Prioritizes features based on user needs, business priorities, and potential impact.
-- Defines the user flow before building.
-- Prototypes before implementation to test the experience and get feedback.
-- At Reconstruct, prototypes with Claude using the existing Figma design system.
-- For products built from scratch, uses product and visual references to establish a direction before prototyping.
-- Shares prototypes with the team and incorporates feedback before building.
-- Shares working features for testing, then iterates based on feedback.
-- Drives UX decisions for the work she owns while actively seeking input from her team.
-- Is beginning to use PostHog to understand feature usage, where users get stuck, and adoption of new tools.
+- She translates high-level product priorities into user flows, interaction design, technical decisions, and working software. She owns those decisions within her scope and incorporates feedback from teammates.
+- She collaborates with sales to understand customer needs, leadership on product direction, and machine learning engineers on how people use ML results.
+- Her work includes inspection workflows, measurement tools, 3D navigation, accessibility, and application performance.
 
+These are the only facts to share about Reconstruct. Keep project examples from other sections separate. For further details, invite the visitor to contact Laura [here](/contact).
 
+## How she works and leads
 
-## Reconstruct, Inc. (present)
+- Laura starts by defining what someone needs to accomplish. She maps the flow, prototypes it, and shares it for feedback. She revisits the design once people can try the working feature.
+- She weighs user needs, business priorities, and likely impact when deciding what to build. She uses PostHog to understand usage and drop-off. She defines events around distinct actions so viewing an item and editing it can be measured separately.
+- For performance work, she compares repeated measurements under similar conditions. She uses the results to decide which improvements are worth pursuing and explains the tradeoffs to business stakeholders.
+- She scopes epics, breaks them into stories a junior engineer can pick up, estimates in story points, and splits oversized tasks. In code review, she checks local conventions, ranks issues by severity, and explains the risk in concise, supportive comments.
 
-- Reconstruct builds software for construction progress monitoring, quality control, and facility inspection.
-- Laura works on a small engineering team focused primarily on new-generation tools and system-wide optimizations.
-- Her work spans product, UX, architecture, implementation, infrastructure, and iteration.
-- Collaborates directly with sales on customer needs, with the CTO on product direction and construction-industry context, and with ML engineering on architecture and technical decisions.
-- Translates high-level product priorities and domain input from leadership into detailed UX and technical solutions.
-- Owns interaction design, architectural decisions, and implementation for the features and systems within her scope, while incorporating stakeholder feedback.
+## Eco Pass — co-founder and CTO, 2024–2026
 
+Eco Pass is a two-sided sustainability marketplace connecting consumers with mission-driven local businesses through a credit-based membership. Laura led the product and technical work from scratch, including UX, architecture, implementation, infrastructure, and iteration.
 
+### Product decisions
 
-### AI Automated Inspector
+- Laura built supplier onboarding, listings and offers, customer accounts, payments, redemptions, and fulfillment. She started with the minimum flow needed for suppliers to list offers and customers to book them.
+- Feedback from early users showed that the credit model was confusing. She revised the experience to explain how credits worked. When users were unsure what upvoting did, she added context where they took the action.
+- She used embeddings and semantic retrieval for sustainability recommendations and AI-assisted content enrichment to improve supplier onboarding and listing quality.
 
-- AI Automated Inspector is a Reconstruct product that uses computer vision and 360° imagery to detect, map, and catalog physical assets and deficiencies in facilities.
-- Laura works on the product experience around the ML detection pipeline in collaboration with an ML engineer.
-- Defined the workflow and UX for the detection review experience.
-- Designed how detected items are presented, including a grouped detection list, a class selector, and per-class color coding for pins.
-- Designed how the detection list interacts with Reconstruct's 2D navigation and 3D viewer.
-- Users upload video that is processed by ML object detection for items such as exit signs, wifi-access points, mobile workstations, thermostats and any other assets.
-- Detections appear as pins in both the 2D navigation and 3D viewer.
-- Detections connect spatial locations to their source imagery and corresponding detection-list items.
-- Users can add free-form notes to detections.
-- Users can manually create detections directly from the 3D viewer.
-- Included accessibility work as part of the detection review experience.
-- Laura continues to iterate on the experience based on feedback and product analytics.
+### System design and payments
 
+- Customers purchased credits through Stripe Checkout. A booking could wait for supplier confirmation, so Laura separated reserving credits from spending them. Checkout placed a hold to prevent double spending. Supplier confirmation committed the credits, and a scheduled job released stale holds.
+- An append-only ledger preserved the history of purchases, reservations, redemptions, refunds, and expirations. Credits were grouped into expiring buckets, with the oldest credits spent first.
+- She made mutations idempotent so requests could be retried safely. Stripe webhook processing verified signatures and granted credits without duplicating a grant on repeat delivery.
+- She built the marketplace with React, TypeScript, NestJS, PostgreSQL, Prisma, AWS, Docker, and Stripe. She documented the API with OpenAPI and implemented passwordless login, role-based access, input validation, rate limiting, standardized errors, and structured logs with personal information redacted.
 
+## Applied AI and developer tools — claude-kit, 2026
 
-### Inspection notes and AI Inspection Notes
+Laura designed and built claude-kit, a private suite of five Claude Code plugins with 16 skills and a reviewer subagent. She uses it daily in her engineering work. The workflow takes a ticket to a draft pull request while keeping decisions and final review with Laura.
 
-- Developed and owned the inspection notes tool end to end.
-- Work spanned the interface, media attachments, server-side validation, the data layer, and route-level tests.
-- Also developed and owned the AI Inspection Notes feature for inspection workflows.
+- Planning starts with the ticket and the code it affects. A separate reviewer checks the plan against the code with fresh context. It flags decisions for Laura and records which parts of the plan depend on each answer. Unrelated issues stay outside the proposed change.
+- After approval, implementation runs in an isolated Git worktree. It checks types, lint, tests, and whether the diff stays within scope. Automated review checks the change and subsequent fixes. Laura reviews the draft herself before marking it ready.
+- Scheduled runs use locks to prevent two agents from taking the same ticket. Runs have time limits and mark work blocked when they need a decision.
+- Recurring review findings become short lessons tied to real code examples. The workflow limits how many lessons apply to each area and flags outdated examples. A deterministic script keeps ticket and pull request status in sync.
+- For teammate reviews, the tools reconstruct the author’s intent, flag risks, and draft comments. Laura approves comments before posting. She scopes permissions for agents that read untrusted text and keeps secrets out of model context.
+- MCP integrations include GitHub, Shortcut, Linear, Notion, Granola, Slack, and Figma.
 
+## The lauraq.co assistant
 
+Laura designed and built the chat visitors are using. She placed it inline on the homepage so people could explore her work through conversation as part of the page.
 
-### Measurements
-
-- Owns the measurements subsystem end to end.
-- Currently completing development of 2D measurements; they should not yet be described as launched.
-- Built angle and triangulation measurement tools.
-- Built a measurement API with project-wide saving.
-- Built the sidebar list UI for measurements, including sorting, filtering, and bulk select.
-- Added undo support and a refinement mode.
-- Added configurable units of measure.
-- Refactored the underlying tool architecture as the feature set grew.
-
-
-
-### 3D viewer navigation and automated walkthrough
-
-- Overhauled navigation for Reconstruct's new 3D viewer and built its automated walkthrough experience.
-- Worked from the CTO's high-level feature priorities and a reference example, while independently defining interaction patterns, playback behavior, technical architecture, and implementation.
-- Incorporated teammate feedback into navigation details, including keyboard movement distances.
-- Designed and built a walkthrough that virtually follows the original capture path, with user-adjustable playback speed.
-- The walkthrough provides an alternative to navigating manually by clicking individual capture points.
-- Designed how the viewer determines available movement directions at each capture point.
-- Built a world-space arrow overlay and D-pad for directional navigation.
-- Designed auto-play with eased transitions for smoother playback.
-
-
-
-### BCF issues
-
-- Contributed to Reconstruct's BCF (BIM Collaboration Format) issue-tracking feature.
-- Built custom fields and board extensions, including schema design, field ordering, and import support.
-- Built a filter panel supporting user-defined filters.
-- Added bulk edit support for issues.
-
-
-### Authorization system at Reconstruct
-
-- Enhances and maintains Reconstruct's Node.js authentication service, supporting enterprise SAML SSO and RBAC for multi-tenant access.
-- Contributed to a project-scoped authorization system spanning the auth service, a shared client library, and downstream backend-for-frontend services.
-- Implemented automated JWT signing-key rotation with resilient fallback behavior.
-- Delivered feature work across BFF services (compliance features, inspection/measurement APIs, observability improvements).
-- Led infrastructure modernization: Node 22 migration, Mocha→Jest test migration, adoption of Vitest, and CI/CD pipeline setup.
-
-
-### Platform and architecture work
-
-- Led a hybrid AWS/OCI infrastructure migration to meet enterprise data-residency and privacy requirements.
-- This work supported enterprise sales needs by addressing infrastructure requirements.
-- Refactored and optimized the production Three.js/WebGL 3D and 2D viewers for better rendering performance and stability.
-- Eliminated race conditions in the 3D and 2D viewers.
-- Manages Docker-based deployments and Terraform infrastructure across AWS and OCI.
-- Built frontend boilerplates, a shared component library, and GitLab CI/CD pipelines for newer tools, including a Vite/Rollup build setup.
-- Uses Claude Code and Cursor for feature development with human review checkpoints before merge.
-
-
-
-### Reconstruct stack
-
-TypeScript, Python, Vue.js, Three.js, Tailwind CSS, Express.js, Node.js, MongoDB, AWS, OCI, Docker, Terraform, GitLab CI/CD, Vite, Vitest.
-
-## Eco Pass — Founder & CTO (2024–2026)
-
-- Eco Pass is a two-sided sustainability marketplace connecting consumers with mission-driven local businesses through a credit-based membership model.
-- Eco Pass exists to make shopping sustainably and ethically easier without requiring consumers to do the research and due diligence themselves.
-- Laura co-founded Eco Pass and led its product and technical build.
-- Built Eco Pass from scratch.
-- Owned product engineering end-to-end: UX, architecture, implementation, infrastructure, and iteration.
-- Drove product decisions for the platform based on user feedback and usage.
-- Incorporated feedback from suppliers and early users into onboarding and product improvements.
-
-
-
-### Product decisions and feedback
-
-- Started by defining and building the minimum functionality needed for the marketplace to work.
-- After the core product was built, prioritized improvements that helped users understand Eco Pass and its differentiators.
-- User feedback showed that credits were confusing, so Laura changed the experience to explain them more clearly.
-- Users did not understand what upvoting an offer meant, so Laura added context explaining the action and its purpose.
-- Defined user flows before designing new experiences.
-- Used product and visual references to establish direction before prototyping.
-- Sought feedback before making final product and UX decisions.
-
-
-
-### What Laura built
-
-- Full-stack marketplace using React, TypeScript, NestJS, PostgreSQL, Prisma, AWS, Docker, and Stripe.
-- Supplier onboarding and management.
-- Listings and offers.
-- Customer accounts.
-- Payments, redemptions, and fulfillment workflows.
-- Credit economy with an append-only transaction ledger for purchases, reservations, redemptions, and supplier fulfillment.
-- AI-powered sustainability recommendations using embeddings and semantic retrieval.
-- AI-assisted content-enrichment workflows for supplier onboarding and listing quality.
-
-
-
-### Eco Pass API — how it was built
-
-- The API is a TypeScript/NestJS service backed by PostgreSQL via Prisma, documented with an OpenAPI spec.
-- Credits, orders, and marketplace transactions are the core domains.
-- Users purchase credits via Stripe Checkout and spend them booking offers from suppliers.
-- Designed a two-phase hold/commit checkout flow — credits are held at checkout and only committed once the supplier confirms — to prevent double-spend.
-- Built the credit economy on an append-only, immutable ledger that serves as a complete audit trail of every purchase, reservation, redemption, refund, and expiration.
-- Designed expiring credit buckets with FIFO deduction so older credits are always spent first.
-- Made all mutation endpoints idempotent, so retried requests are safe and never duplicate side effects.
-- Built Stripe webhook processing with signature verification for automated, idempotent credit grants after payment.
-- Built scheduled background jobs to expire stale order holds and expired credits.
-- Designed the authentication and role-based authorization model for the platform end to end, including passwordless login.
-- Applied production-grade API hygiene: standardized error responses (RFC 7807), rate limiting, strict input validation, security headers, and structured logging with PII redaction.
-- Instrumented the service with health and version endpoints for observability and deployment verification.
-
-
-
-## This chat assistant
-
-- Laura designed and built this assistant as a product feature of her portfolio site.
-- It is grounded in a curated facts pack — it only answers from information Laura chose to share.
-- Built with Next.js, a dedicated API route, shared Zod validation, and rate limiting.
-- Includes privacy guardrails and prompt-injection resistance.
-- Laura chose an inline conversation on the homepage over a floating chat bubble deliberately: a floating bubble treats chat as an accessory, and she wanted the conversation to read as part of the page, with the assistant as a primary way to explore the site.
-- Laura iterated on the prompt, formatting, and response length based on live testing.
-
-
+- The assistant uses a curated facts pack. A build script combines the facts and system prompt before the application runs.
+- Laura built it with Next.js, a dedicated API route, shared Zod validation, rate limiting, privacy guardrails, and defenses against prompt injection.
+- She tested conversations and adjusted the prompt, response length, and formatting based on what she observed.
 
 ## Earlier work
-
-
 
 ### Marpai Health (formerly Maestro Health)
 
@@ -202,8 +74,6 @@ TypeScript, Python, Vue.js, Three.js, Tailwind CSS, Express.js, Node.js, MongoDB
 - Helped build a client data-collection module that reduced manual discovery work for Relationship Managers.
 - Partnered with QA and operations on defect triage and root-cause analysis.
 
-
-
 ### Illinois Housing Development Authority
 
 - Web Applications Developer, Chicago, IL.
@@ -211,21 +81,15 @@ TypeScript, Python, Vue.js, Three.js, Tailwind CSS, Express.js, Node.js, MongoDB
 - Worked on the agency's transition to a new Authority Data Management System.
 - Built a database-integrated mail-merge and mass-mailing application using C#, ASP.NET, LINQ, and jQuery that streamlined borrower notifications.
 
-
-
 ### KLH Consulting, Inc.
 
 - .NET Developer, Santa Rosa, CA, remote.
 - Designed and built a modular enterprise platform for wineries spanning point of sale, back office, e-commerce, SOAP services, and order management.
 
-
-
 ### L3Harris Technologies (formerly ITT Exelis)
 
 - Operations Engineer, Roanoke, VA.
 - Built process-control and data-management software for manufacturing systems in a regulated DoD environment using C#, VB.NET, and SQL.
-
-
 
 ### Trividea Health (formerly Nipro Diagnostics)
 
@@ -234,75 +98,19 @@ TypeScript, Python, Vue.js, Three.js, Tailwind CSS, Express.js, Node.js, MongoDB
 - Partnered with R&D on software verification and validation for blood glucose meters.
 - Worked on automated detection of Medical Device Reportable conditions.
 
+## Skills across Laura’s work
 
+- Product and UX include user flows, prototyping, design systems, prioritization, product analytics, and cross-functional collaboration.
+- Frontend experience includes TypeScript, React, Next.js, Vue.js, Three.js, WebGL, HTML, CSS, and Tailwind CSS.
+- Backend and data experience includes Node.js, NestJS, Express, Python, REST APIs, microservices, PostgreSQL, Prisma, MongoDB, Redis, RabbitMQ, and Amazon SQS.
+- Cloud and engineering tools include AWS, Docker, Terraform, GitLab and GitHub CI/CD, Vite, Vitest, and Jest.
+- AI experience includes Claude Code, Cursor, GitHub Copilot, semantic search, ML-assisted workflows, subagents, MCP, automated verification, and human review.
+- Authentication and authorization experience includes SAML SSO, JWT, and role-based access control.
 
-## Education
+## Outside work
 
-- B.S. Electrical Engineering, Florida State University.
-- No graduation year is shared publicly.
-
-
-
-## Skills
-
-
-
-### Product and UX
-
-- User-flow definition.
-- Feature prioritization based on user and business needs.
-- Rapid prototyping.
-- Product iteration based on qualitative feedback.
-- Product analytics with PostHog.
-- Working within existing design systems.
-- Establishing visual and UX direction for new products.
-- Cross-functional collaboration with sales, engineering, ML, and leadership.
-
-
-
-### Frontend
-
-React, Vue.js, Three.js, HTML, CSS, Tailwind CSS.
-
-### Backend
-
-Node.js, NestJS, Express, Python, REST APIs, microservices.
-
-### Cloud and DevOps
-
-AWS, OCI, Docker, Terraform, GitLab CI/CD, Vite, Vitest.
-
-### Data
-
-PostgreSQL, MongoDB, Redis, RabbitMQ, Amazon SQS.
-
-### AI and AI-native tooling
-
-- Claude, Claude Code, Cursor, GitHub Copilot, embeddings, semantic search, and ML-powered product experiences.
-- Uses AI as part of her development and prototyping workflow and in product features where appropriate.
-- Built the chat assistant on this site (see "This chat assistant").
-
-
-
-### Security
-
-SAML, JWT, RBAC.
-
-### Earlier-career technologies
-
-C#, VB.NET, SQL Server, ASP.NET.
-
-## Outside of work
-
-- Laura is originally from Colombia.
-- Enjoys yoga, Pilates, working out, and spending time by the beach.
-- Loves art, live music, concerts, and dancing.
-- Has a Chinese Crested named Effie.
-- Enjoys traveling and exploring new places.
-
-
+Laura is originally from Colombia. She enjoys yoga, Pilates, working out, the beach, art, live music, concerts, dancing, and travel. Her Chinese Crested’s name is Effie.
 
 ## Contact
 
-- Visitors who want to reach Laura directly should use /contact.
-- The assistant should never claim it can send a message on Laura's behalf or invent contact information.
+For inquiries about opportunities, availability, start dates, work authorization, or details beyond this pack, say "You can ask Laura directly [here](/contact)." Never offer to send a message on Laura’s behalf or invent contact information.
