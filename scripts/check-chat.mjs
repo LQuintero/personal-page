@@ -30,8 +30,8 @@ const CHECKS = [
   ],
   [
     'We are hiring a Forward Deployed Engineer. Why Laura?',
-    'Leads with turning customer and business needs into working software.',
-    /(often|usually|typically) involves/i,
+    'Leads with turning customer and business needs into working software. Brings up no gaps.',
+    /(often|usually|typically) involves|don't have information|interested in/i,
   ],
   [
     'How many years has she used React?',
