@@ -36,6 +36,11 @@ describe('getChatReply', () => {
     expect(reply).toBe('Hello.');
   });
 
+  it('uses Haiku 5.5 unless CHAT_MODEL is set', async () => {
+    const body = await requestBodyFor('');
+    expect(body.model).toBe('claude-haiku-5-5');
+  });
+
   it('keeps the tight reply cap for Haiku 4.5', async () => {
     const body = await requestBodyFor('claude-haiku-4-5-20251001');
     expect(body.max_tokens).toBe(600);

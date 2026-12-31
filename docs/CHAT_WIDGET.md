@@ -114,7 +114,7 @@ a chat reply. Rate-limited and invalid requests are not logged.
 ## Why responses aren't streamed
 
 Replies arrive as a single JSON response rather than streaming in
-token-by-token. This is deliberate: answers are capped at 600 tokens and
+token-by-token. This is deliberate: answers are kept short by the prompt and
 served by Claude Haiku, so most replies are short enough to arrive
 quickly — fast enough that streaming would add complexity (SSE parsing,
 partial-message state, interaction with the clear-thread race guard)

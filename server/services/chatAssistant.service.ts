@@ -3,7 +3,9 @@ import type { ChatMessage } from '@/shared/validators/chat.validator';
 
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
-const DEFAULT_MODEL = 'claude-haiku-4-5-20251001';
+// Chosen by comparing replies from `npm run check-chat`: it keeps to the facts
+// more closely than Haiku 4.5 did, and costs less.
+const DEFAULT_MODEL = 'claude-haiku-5-5';
 // A backstop, not the primary control on answer length — that's the
 // "Length" section in chat/system-prompt.md. This just guarantees a
 // runaway answer can't get too long even if the model ignores that

@@ -57,10 +57,11 @@ const CHAT_LIMITER: LimiterConfig = {
  * The per-IP window does not bound the bill. Twenty messages per five
  * minutes is about 5,760 calls a day from a single address, and a new
  * address starts a new window. The bundled prompt is a few thousand
- * tokens; at Haiku 4.5 rates ($1 / million input tokens, $5 / million
- * output tokens, 600 output tokens max) a reply is on the order of a
- * cent or two, so one busy address is tens of dollars before anyone looks.
- * Two hundred replies is a few dollars at most.
+ * tokens. At Haiku 5.5 rates ($0.10 / million input tokens, $0.50 / million
+ * output tokens, 2,000 output tokens max) a reply costs a fraction of a cent,
+ * so two hundred replies cost well under a dollar. The cap matters more if
+ * CHAT_MODEL is set to a larger model, where the same traffic can cost 20
+ * times as much.
  */
 const CHAT_DAILY_LIMITER: LimiterConfig = {
   prefix: 'ratelimit:chat:daily',
