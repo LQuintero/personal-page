@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-const STACK = 'React, TypeScript, NestJS, PostgreSQL, AWS, Claude API';
+const STACK = 'React, Vue, TypeScript, NestJS, PostgreSQL, AWS, Claude API';
 
 export default function Experience() {
   return (
