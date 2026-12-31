@@ -1,8 +1,13 @@
 // @vitest-environment jsdom
 import { createElement } from 'react';
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { renderMessageContent } from './ChatBar';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import ChatBar, { renderMessageContent } from './ChatBar';
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe('renderMessageContent', () => {
   it('links only the exact contact page', () => {
@@ -23,5 +28,33 @@ describe('renderMessageContent', () => {
     expect(screen.queryByRole('link', { name: 'that' })).toBeNull();
     expect(screen.getByText(/\/\/example\.com/)).toBeTruthy();
     expect(screen.getByText(/\/contact\/extra/)).toBeTruthy();
+  });
+});
+
+describe('ChatBar composer', () => {
+  it('prefills a job-fit question and keeps the pasted line breaks', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ ok: true, reply: 'Strong match on product work.' }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    Element.prototype.scrollTo = vi.fn();
+    render(createElement(ChatBar));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Paste a job description' }));
+    const box = screen.getByRole('textbox') as HTMLTextAreaElement;
+    expect(document.activeElement).toBe(box);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    fireEvent.change(box, { target: { value: `${box.value}Staff Engineer\nMust know React` } });
+    fireEvent.keyDown(box, { key: 'Enter', shiftKey: true });
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(box, { key: 'Enter' });
+    await screen.findByText('Strong match on product work.');
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).messages[0].content).toBe(
+      'How does Laura fit this role?\n\nStaff Engineer\nMust know React'
+    );
   });
 });

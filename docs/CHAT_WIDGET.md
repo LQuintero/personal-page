@@ -1,7 +1,7 @@
 # Chat widget
 
-An "AI Laura" chat on the home page, backed by the Claude API.
-Visitors chat with a version of Laura grounded entirely in `chat/facts.md`
+An AI assistant on the home page, backed by the Claude API.
+Visitors ask about Laura's work, and answers are grounded entirely in `chat/facts.md`
 — it can't invent projects, dates, or opinions that aren't in that file.
 
 ## Why it's here
@@ -16,7 +16,7 @@ chat/
   facts.md               The only facts the AI can draw from. Edit this
                           whenever the story changes — new role, new
                           project, updated framing.
-  system-prompt.md       Voice, tone, and guardrails: a deny-list, grounding
+  system-prompt.md       Voice, tone, and guardrails: personal details, grounding
                           rules, contact handoff, and injection resistance.
 scripts/
   build-chat-prompt.mjs  Bundles the two files above into
@@ -106,16 +106,17 @@ system prompt, or the empty-reply fallback). Unanswered questions are the
 signal — they show what visitors ask that `chat/facts.md` doesn't cover
 yet.
 
-Logging is best-effort: it no-ops in development when the Upstash env
+Questions are cut to 600 characters, so pasted job descriptions are not
+stored in full. Logging is best-effort: it no-ops in development when the Upstash env
 vars aren't set, and any Redis failure is swallowed so it can never break
 a chat reply. Rate-limited and invalid requests are not logged.
 
 ## Why responses aren't streamed
 
 Replies arrive as a single JSON response rather than streaming in
-token-by-token. This is deliberate: answers are capped at 300 tokens and
-served by Claude Haiku, so the full reply typically lands in about a
-second — fast enough that streaming would add complexity (SSE parsing,
+token-by-token. This is deliberate: answers are capped at 600 tokens and
+served by Claude Haiku, so most replies are short enough to arrive
+quickly — fast enough that streaming would add complexity (SSE parsing,
 partial-message state, interaction with the clear-thread race guard)
 without a perceptible UX gain. If answers ever grow long enough for the
 wait to feel slow, streaming via the Anthropic API's `stream: true`
@@ -123,10 +124,9 @@ option is the natural upgrade path.
 
 ## Guardrails (why this is safe to run publicly, with a public repo)
 
-- **Deny-list**: age, birth year, graduation year, and any arithmetic that
-  could back into them are refused — in a way that's worded identically
-  to a genuine "I don't know," so nothing signals a topic is being
-  deliberately hidden.
+- **Personal details**: the assistant shares "10+ years" of experience
+  and says plainly that it sticks to Laura's work when asked about age,
+  graduation year, salary, or similar.
 - **No speculation about current employment or Eco Pass internals**
   beyond what's explicitly in the facts pack.
 - **Grounding**: nothing outside `chat/facts.md` gets stated as fact — the
@@ -142,7 +142,7 @@ option is the natural upgrade path.
   length and conversation length are capped by the shared Zod schema
   and mirrored in the client (12 messages max, Clear to continue).
 - **Monthly spend limit**: set one in the Claude Console under
-  Settings → Billing → Spend limits. The code cap is about $2/day if
+  Settings → Billing → Spend limits. The code cap is a few dollars a day if
   it is hit continuously; the console limit is the hard stop if that
   code is bypassed or the model price changes.
 - **Sanitized errors**: `app/api/chat/route.ts` reuses the same

@@ -1,9 +1,9 @@
 'use client';
 
 const SUGGESTED_QUESTIONS = [
+  'What has Laura led?',
   'What has Laura built from 0→1?',
   "What's Laura's strongest technical work?",
-  'How does Laura work across product, UX & engineering?',
 ] as const;
 
 const styles = {
@@ -22,9 +22,10 @@ const styles = {
 interface SuggestedQuestionsProps {
   disabled?: boolean;
   onSelect: (question: string) => void;
+  onPasteJob: () => void;
 }
 
-export default function SuggestedQuestions({ disabled, onSelect }: SuggestedQuestionsProps) {
+export default function SuggestedQuestions({ disabled, onSelect, onPasteJob }: SuggestedQuestionsProps) {
   return (
     <ul className={styles.list}>
       {SUGGESTED_QUESTIONS.map((question) => (
@@ -39,6 +40,11 @@ export default function SuggestedQuestions({ disabled, onSelect }: SuggestedQues
           </button>
         </li>
       ))}
+      <li className={styles.item}>
+        <button type="button" className={styles.pill} disabled={disabled} onClick={onPasteJob}>
+          Paste a job description
+        </button>
+      </li>
     </ul>
   );
 }

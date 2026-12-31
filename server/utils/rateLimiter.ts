@@ -58,9 +58,9 @@ const CHAT_LIMITER: LimiterConfig = {
  * minutes is about 5,760 calls a day from a single address, and a new
  * address starts a new window. The bundled prompt is a few thousand
  * tokens; at Haiku 4.5 rates ($1 / million input tokens, $5 / million
- * output tokens, 300 output tokens max) a reply is on the order of a
- * cent, so one busy address is tens of dollars before anyone looks.
- * Two hundred replies is about $2.
+ * output tokens, 600 output tokens max) a reply is on the order of a
+ * cent or two, so one busy address is tens of dollars before anyone looks.
+ * Two hundred replies is a few dollars at most.
  */
 const CHAT_DAILY_LIMITER: LimiterConfig = {
   prefix: 'ratelimit:chat:daily',

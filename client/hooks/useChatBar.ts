@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { chatDailyLimitClientMessage } from '@/shared/formatRetryAfter';
+import { MAX_USER_CHARS } from '@/shared/chatLimits';
 import type { ChatMessage } from '@/shared/validators/chat.validator';
 
 export interface DisplayMessage {
@@ -22,7 +23,6 @@ export interface UseChatBarReturn {
   sendMessage: (overrideText?: string) => Promise<void>;
 }
 
-const MAX_INPUT_LENGTH = 600;
 /** Matches chatRequestSchema max — ~6 full turns. */
 export const MAX_CHAT_MESSAGES = 12;
 
@@ -62,7 +62,7 @@ export const useChatBar = (): UseChatBarReturn => {
   const canSend = !isLoading && messages.length < MAX_CHAT_MESSAGES;
 
   const sendMessage = useCallback(async (overrideText?: string) => {
-    const text = (overrideText ?? input).trim().slice(0, MAX_INPUT_LENGTH);
+    const text = (overrideText ?? input).trim().slice(0, MAX_USER_CHARS);
     if (!text || isLoading || historyRef.current.length >= MAX_CHAT_MESSAGES) return;
 
     const session = sessionRef.current;
