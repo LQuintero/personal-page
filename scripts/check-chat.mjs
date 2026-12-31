@@ -11,7 +11,7 @@ Engineering Manager. Requirements: 3+ years managing engineers, hiring and
 performance reviews, experience leading cloud projects, React and TypeScript.`;
 
 const LONG_JOB = `How does Laura fit this role?
-Senior Product Engineer. Must have: 7+ years with React, TypeScript, Node.js,
+Senior Senior Product Engineer. Must have: 7+ years with React, TypeScript, Node.js,
 PostgreSQL, GraphQL, Kubernetes, Kafka, Go, production LLM features, on-call
 experience, and SOC 2 experience. Nice to have: Rust, Elixir, React Native,
 Snowflake, dbt, Datadog, fintech background, open source work.`;
