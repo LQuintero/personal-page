@@ -4,7 +4,29 @@
 
 **Live at [lauraq.co](https://lauraq.co)**
 
-My personal site — and a working demo of how I build product. The centerpiece is an AI chat assistant I designed and shipped end-to-end: grounded prompting, build-time codegen, rate limiting, shared validation, and a deliberate UX that treats the conversation as part of the page rather than a widget bolted onto it.
+I'm Laura Quintero, a product engineer and Lead Software Engineer with 10+ years of experience building software. I work across product discovery, UX, system design, and full-stack implementation. I'm interested in senior, staff, and lead product engineer roles.
+
+**[Ask my AI assistant about my work](https://lauraq.co)** or paste in a job description to see how I fit. You can also [get in touch](https://lauraq.co/contact) or find me on [LinkedIn](https://www.linkedin.com/in/quinterolaura/).
+
+## What this repo shows
+
+| Ability | Where to look |
+| --- | --- |
+| **Product judgment** | The chat is [part of the page](client/components/ChatBar.tsx), with starter questions and a [job description prompt](client/components/SuggestedQuestions.tsx) for hiring managers |
+| **Applied AI** | A [curated facts file](chat/facts.md) and [prompt](chat/system-prompt.md) keep answers grounded, and a [script](scripts/check-chat.mjs) prints real replies for review |
+| **System design** | [Rate limits](server/utils/rateLimiter.ts) per visitor stop abuse, and a daily limit for the whole site keeps AI costs predictable |
+| **Security and privacy** | The API key stays on the server, input is [validated](shared/validators/chat.validator.ts), and [logged questions](server/services/chatLog.service.ts) are shortened and expire after 30 days |
+| **Reliability** | [Tests](client/hooks/useChatBar.test.ts) cover race conditions and failure paths, and [CI](.github/workflows/ci.yml) runs lint, type checks, and tests on every pull request |
+
+## Other work
+
+- **Reconstruct, Lead Software Engineer:** led a team of software and DevOps engineers through the design and delivery of a major cloud migration. I also work on inspection workflows, measurement tools, and 3D navigation.
+- **Eco Pass, co-founder and CTO:** built a two-sided marketplace from scratch, including a credit system with holds, an append-only ledger, and payments that are safe to retry.
+- **claude-kit:** designed and built a suite of Claude Code plugins that takes a ticket to a draft pull request, with an independent plan review and my approval at each decision.
+
+## About this site
+
+The centerpiece is an AI chat assistant I designed and shipped end-to-end: grounded prompting, build-time codegen, rate limiting, shared validation, and a deliberate UX that treats the conversation as part of the page rather than a widget bolted onto it.
 
 ![Chat assistant demo](docs/assets/chat-demo.gif)
 
@@ -94,29 +116,9 @@ Rate limiting and the chat question log are silently disabled in development if 
 
 Deploy to Vercel and set the environment variables in the project settings. The Upstash Redis variables are required in production: chat fails without them, and the contact form still sends but without rate limiting. A daily Vercel cron job (`vercel.json`) calls `/api/keep-alive`, which writes to Redis so Upstash doesn't remove a free database for inactivity. It needs `CRON_SECRET`. `npm run build` regenerates the chat assistant's prompt bundle automatically (via npm's `prebuild` hook).
 
-## Make it your own
+## Reusing it
 
-The site is structured so the personal parts are isolated from the machinery. To adapt it:
-
-- Edit `client/site.config.ts` for name, tagline, social links, and metadata:
-
-```ts
-const siteConfig = {
-  name: 'Your Name',
-  tagline: 'Your tagline',
-  social: {
-    linkedin: 'https://linkedin.com/in/yourprofile',
-    github: 'https://github.com/yourusername',
-    twitter: 'https://x.com/yourhandle',
-  },
-  metadata: {
-    title: 'Your Name',
-    description: 'Your description',
-  },
-};
-```
-
-- Edit `chat/facts.md` and `chat/system-prompt.md` to set what the chat assistant knows and how it behaves — see [docs/CHAT_WIDGET.md](docs/CHAT_WIDGET.md) for details.
+Personal details live in `client/site.config.ts` and `chat/`. Change those to adapt the site.
 
 ## License
 

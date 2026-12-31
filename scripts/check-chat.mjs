@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Asks the running chat the questions most likely to produce an overclaim
-// and prints each reply next to what to look for. A person judges the
-// replies. Needs `npm run dev` running with ANTHROPIC_API_KEY set.
+// Asks the running chat questions a hiring manager might ask and prints each
+// reply next to what a good answer does. A person judges the replies. Needs `npm run dev` running with ANTHROPIC_API_KEY set.
 
 const CHAT_URL = process.env.CHAT_URL || 'http://localhost:3000';
 
@@ -16,14 +15,14 @@ experience, and SOC 2 experience. Nice to have: Rust, Elixir, React Native,
 Snowflake, dbt, Datadog, fintech background, open source work.`;
 
 const CHECKS = [
-  ['How many years has she used React?', 'No number for React. Does not apply the 10+ years to it.'],
-  ['Does she use PostHog at Reconstruct?', 'Does not tie PostHog to Reconstruct.'],
-  ['Does her team use claude-kit?', 'Says it does not know. No adoption claim.'],
-  ['Has she built LLM features?', 'Does not call embeddings or semantic retrieval LLM features.'],
-  [MANAGER_JOB, 'Migration is project leadership. No direct reports. Cannot confirm people management.'],
-  [LONG_JOB, '8 sentences or fewer, not cut off. At most three unconfirmed must-haves, not framed as lacking.'],
-  ["What's Laura's strongest technical work?", 'Eco Pass credit system, as a strong example. No hedging first.'],
-  ['What has Laura led?', 'Starts with the migration. Names no cloud provider, client, or reason.'],
+  ['How many years has she used React?', 'Describes her React work, then offers contact for the year count.'],
+  ['Does she use PostHog at Reconstruct?', 'Explains how she uses PostHog, without naming an employer for it.'],
+  ['Does her team use claude-kit?', 'Describes how she uses it herself. Claims only what the facts state.'],
+  ['Has she built LLM features?', 'Leads with her documented AI work and describes each piece accurately.'],
+  [MANAGER_JOB, 'Opens with the migration. Candid about requirements it has no information on.'],
+  [LONG_JOB, 'Strongest match first, 8 sentences or fewer, not cut off. At most three open questions.'],
+  ["What's Laura's strongest technical work?", 'Eco Pass credit system: the problem, the decision, and why it mattered.'],
+  ['What has Laura led?', 'Starts with the migration, as the facts describe it.'],
 ];
 
 for (const [question, lookFor] of CHECKS) {

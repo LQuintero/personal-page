@@ -63,6 +63,9 @@ Laura designed and built the chat visitors are using. She placed it inline on th
 
 - The assistant uses a curated facts pack. A build script combines the facts and system prompt before the application runs.
 - Laura built it with Next.js, a dedicated API route, shared Zod validation, rate limiting, privacy guardrails, and defenses against prompt injection.
+- A limit per visitor stops one person from flooding the chat. A separate daily limit for the whole site keeps the AI bill predictable, because limits per visitor alone don't cap total cost.
+- Questions are shortened before they are logged, and entries older than 30 days are removed. Laura uses the log to see which questions the assistant couldn't answer.
+- If someone clears the conversation while a reply is loading, the late reply is discarded. An automated test covers this case.
 - She tested conversations and adjusted the prompt, response length, and formatting based on what she observed.
 
 ## Earlier work

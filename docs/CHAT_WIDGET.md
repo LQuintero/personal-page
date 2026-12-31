@@ -162,8 +162,8 @@ After changing anything in `chat/`, also check the real replies. With
 npm run check-chat
 ```
 
-It asks the questions most likely to produce an overclaim and prints each
-reply next to what to look for. You judge the replies; it doesn't pass or
+It asks questions a hiring manager might ask and prints each reply next to
+what a good answer does. You judge the replies; it doesn't pass or
 fail them. Each run makes 8 model calls. Set `CHAT_URL` to use another server.
 
 `npm test` covers `shared/validators/chat.validator.ts` and `app/api/chat/route.ts`
