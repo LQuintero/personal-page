@@ -47,7 +47,13 @@ describe('getChatReply', () => {
     expect(body.output_config).toBeUndefined();
   });
 
-  it('leaves room for thinking on newer models', async () => {
+  it('omits effort for an unrecognized model override', async () => {
+    const body = await requestBodyFor('custom-model');
+    expect(body.model).toBe('custom-model');
+    expect(body.output_config).toBeUndefined();
+  });
+
+  it('leaves room for thinking on Haiku 5.5', async () => {
     const body = await requestBodyFor('claude-haiku-5-5');
     expect(body.max_tokens).toBe(2000);
     expect(body.output_config).toEqual({ effort: 'low' });

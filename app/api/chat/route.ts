@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getChatReply } from '@/server/services/chatAssistant.service';
-import { isNoAnswerResponse, logChatMessage } from '@/server/services/chatLog.service';
+import { classifyReply, logChatMessage } from '@/server/services/chatLog.service';
 import { handleError } from '@/server/utils/errorHandler';
 import {
   checkChatDailyLimit,
@@ -71,14 +71,13 @@ export async function POST(request: NextRequest) {
 
     const { reply } = await getChatReply(messages);
 
-    // Log the question and whether it got a real answer — the canned
-    // "I'm not sure" responses reveal gaps worth adding to chat/facts.md.
-    // logChatMessage swallows its own errors, so awaiting is safe.
+    const outcome = classifyReply(reply);
     const lastUserMessage = [...messages].reverse().find((m) => m.role === 'user');
     await logChatMessage({
       ts: new Date().toISOString(),
       question: (lastUserMessage?.content ?? '').slice(0, MAX_LOGGED_QUESTION_CHARS),
-      answered: !isNoAnswerResponse(reply),
+      outcome,
+      answered: outcome === 'answered',
     });
 
     return NextResponse.json(

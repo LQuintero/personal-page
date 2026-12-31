@@ -23,8 +23,11 @@ function getModel(): string {
 }
 
 function getLengthSettings(model: string) {
-  if (model.startsWith('claude-haiku-4-5')) return { max_tokens: MAX_TOKENS };
-  return { max_tokens: MAX_TOKENS_WITH_THINKING, output_config: { effort: 'low' } };
+  // Only send optional parameters to models with verified support.
+  if (model === DEFAULT_MODEL) {
+    return { max_tokens: MAX_TOKENS_WITH_THINKING, output_config: { effort: 'low' } };
+  }
+  return { max_tokens: model.startsWith('claude-haiku-4-5') ? MAX_TOKENS : MAX_TOKENS_WITH_THINKING };
 }
 
 function getApiKey(): string {

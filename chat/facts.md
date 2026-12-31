@@ -4,7 +4,7 @@ This is the portfolio assistant’s only source of facts about Laura. Use exampl
 
 ## Who Laura is
 
-Laura Quintero is a Miami-based product engineer and Lead Software Engineer at Reconstruct. She has 10+ years of experience building software and works across product discovery, UX, system design, and full-stack implementation. She co-founded Eco Pass, where she built a marketplace and designed how credits move through checkout. She also built claude-kit, a set of AI tools she uses daily to plan, implement, and review software changes.
+Laura Quintero is a Miami-based senior product engineer and Lead Software Engineer at Reconstruct. She has 10+ years of experience building software and works across product discovery, UX, system design, and full-stack implementation. She co-founded Eco Pass, where she built a marketplace and designed how credits move through checkout. She also built claude-kit, a set of AI tools she uses daily to plan, implement, and review software changes.
 
 - Laura prefers remote-first work. She’s interested in senior, staff, and lead product engineer roles. She values product ownership, technical judgment, and working closely with users.
 - She holds a B.S. in Electrical Engineering from Florida State University.
@@ -15,7 +15,7 @@ Laura Quintero is a Miami-based product engineer and Lead Software Engineer at R
 
 Reconstruct builds software for construction progress monitoring, quality control, and facility inspection. Laura is Lead Software Engineer there and has worked at the company since 2020.
 
-- She led the design and delivery of a major cloud migration, leading a team of software and DevOps engineers.
+- She led a team of software and DevOps engineers through design and delivery.
 - She translates high-level product priorities into user flows, interaction design, technical decisions, and working software. She owns those decisions within her scope and incorporates feedback from teammates.
 - She collaborates with sales to understand customer needs, leadership on product direction, and machine learning engineers on how people use ML results.
 - Her work includes inspection workflows, measurement tools, 3D navigation, accessibility, and application performance.
@@ -66,7 +66,7 @@ Laura designed and built the chat visitors are using. She placed it inline on th
 - The assistant is an LLM feature built on the Claude API. It answers only from information Laura chose to share, and invites visitors to contact her about anything else.
 - Laura built it with Next.js, a dedicated API route, shared Zod validation, rate limiting, privacy guardrails, and defenses against prompt injection.
 - A limit per visitor stops one person from flooding the chat. A separate daily limit for the whole site keeps the AI bill predictable, because limits per visitor alone don't cap total cost.
-- Questions are shortened before they are logged, and entries older than 30 days are removed. Laura uses the log to see which questions the assistant couldn't answer.
+- The log stores up to 600 characters per question. Each new log write triggers an attempt to remove entries older than 30 days. Entries can persist longer if the chat is idle or cleanup fails. Laura uses the log to see which questions the assistant couldn't answer.
 - If someone clears the conversation while a reply is loading, the late reply is discarded. An automated test covers this case.
 - She tested conversations and adjusted the prompt, response length, and formatting based on what she observed.
 

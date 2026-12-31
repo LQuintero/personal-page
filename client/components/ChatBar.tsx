@@ -2,6 +2,7 @@
 
 import React, { Fragment, useEffect, useId, useRef } from 'react';
 import Link from 'next/link';
+import { track } from '@vercel/analytics';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { MAX_USER_CHARS } from '@/shared/chatLimits';
@@ -88,7 +89,7 @@ function stripStrayMarkdown(content: string): string {
  * Renders the contact-page link the assistant is allowed to use. Any other
  * destination, including protocol-relative "//…" URLs, stays plain text.
  */
-export function renderMessageContent(rawContent: string, isUser: boolean) {
+export function renderMessageContent(rawContent: string, isUser: boolean, onContact?: () => void) {
   const content = stripStrayMarkdown(rawContent);
   const linkPattern = /\[([^\]]+)\]\(\/contact\)/g;
   const parts: React.ReactNode[] = [];
@@ -104,6 +105,7 @@ export function renderMessageContent(rawContent: string, isUser: boolean) {
       <Link
         key={key++}
         href="/contact"
+        onClick={isUser ? undefined : onContact}
         className={isUser ? 'underline text-white' : 'underline text-[#2f8f71] dark:text-[#5ecda3]'}
       >
         {match[1]}
@@ -117,11 +119,11 @@ export function renderMessageContent(rawContent: string, isUser: boolean) {
   return parts;
 }
 
-function MessageBubble({ message }: { message: DisplayMessage }) {
+function MessageBubble({ message, onContact }: { message: DisplayMessage; onContact: () => void }) {
   const isUser = message.role === 'user';
   return (
     <div className={isUser ? styles.bubbleUser : styles.bubbleAssistant}>
-      {renderMessageContent(message.content, isUser)}
+      {renderMessageContent(message.content, isUser, onContact)}
     </div>
   );
 }
@@ -152,6 +154,24 @@ const ChatBar: React.FC = () => {
     isLoading,
     sendMessage,
   } = useChatBar();
+
+  // Count each step once per conversation. Never send the job text to analytics.
+  const jobThread = messages.some((m) => m.role === 'user' && m.content.startsWith(JOB_PROMPT));
+  const tracked = useRef({ submitted: false, contacted: false });
+  useEffect(() => {
+    if (!jobThread) {
+      tracked.current = { submitted: false, contacted: false };
+    } else if (!tracked.current.submitted) {
+      tracked.current.submitted = true;
+      track('Job fit submitted');
+    }
+  }, [jobThread]);
+
+  function trackContact() {
+    if (!jobThread || tracked.current.contacted) return;
+    tracked.current.contacted = true;
+    track('Job fit contact clicked');
+  }
 
   const titleId = useId();
   const threadRef = useRef<HTMLDivElement>(null);
@@ -271,7 +291,7 @@ const ChatBar: React.FC = () => {
             aria-label="Ask Laura's AI"
           >
             {messages.map((message) => (
-              <MessageBubble key={message.id} message={message} />
+              <MessageBubble key={message.id} message={message} onContact={trackContact} />
             ))}
             {isLoading && <TypingIndicator />}
           </div>
@@ -293,6 +313,7 @@ const ChatBar: React.FC = () => {
               Prefer email?{' '}
               <Link
                 href="/contact"
+                onClick={trackContact}
                 className="underline hover:text-gray-700 dark:hover:text-gray-200"
               >
                 Get in touch
@@ -312,6 +333,7 @@ const ChatBar: React.FC = () => {
             Prefer email?{' '}
             <Link
               href="/contact"
+              onClick={trackContact}
               className="underline hover:text-gray-700 dark:hover:text-gray-200"
             >
               Get in touch

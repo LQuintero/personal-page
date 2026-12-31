@@ -8,7 +8,7 @@ const siteConfig = {
   },
   metadata: {
     title: 'Laura Quintero | Senior Product Engineer',
-    description: 'Product engineer in Miami and Lead Software Engineer at Reconstruct. Ask my AI assistant about my work, from product decisions to system design.',
+    description: 'Senior product engineer in Miami and Lead Software Engineer at Reconstruct. Ask my AI assistant about my work, from product decisions to system design.',
   },
 };
 

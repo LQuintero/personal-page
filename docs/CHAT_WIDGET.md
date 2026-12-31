@@ -97,17 +97,17 @@ Every successful chat turn appends an entry to the Redis list `chat:log`
 (newest first, capped at 500 entries):
 
 ```json
-{ "ts": "2026-08-09T18:49:00.000Z", "question": "What has she built?", "answered": true }
+{ "ts": "2026-08-09T18:49:00.000Z", "question": "What has she built?", "answered": true, "outcome": "answered" }
 ```
 
-`answered` is a heuristic: it's `false` when the reply contains one of the
-canned no-answer responses ("I'm not sure about that one..." from the
-system prompt, or the empty-reply fallback). Unanswered questions are the
-signal — they show what visitors ask that `chat/facts.md` doesn't cover
-yet.
+The outcome is a heuristic based on known reply phrases. It distinguishes
+answered, partial, redirected and unanswered turns. Only answered turns
+set the legacy answered flag to true. Review samples before drawing
+conclusions about quality.
 
-Questions are cut to 600 characters, so pasted job descriptions are not
-stored in full. Logging is best-effort: it no-ops in development when the Upstash env
+Logs include up to 600 characters per question, which may include an entire
+short job description. Each write attempts to prune entries older than 30
+days. Idle periods or failures can delay deletion. Logging is best-effort: it no-ops in development when the Upstash env
 vars aren't set, and any Redis failure is swallowed so it can never break
 a chat reply. Rate-limited and invalid requests are not logged.
 
@@ -149,6 +149,14 @@ option is the natural upgrade path.
   `handleError` utility as the contact route, so failures never leak
   implementation details to the client.
 
+## Job-fit contact clicks
+
+Vercel Analytics counts "Job fit submitted" and "Job fit contact clicked"
+once each per chat thread using the prefilled job prompt. Clearing starts
+a new thread. Divide clicks by submissions for a directional click-through
+rate. These count conversations, not unique visitors or completed forms.
+Neither event includes message text.
+
 ## Testing
 
 ```
@@ -164,7 +172,7 @@ npm run check-chat
 
 It asks questions a hiring manager might ask and prints each reply next to
 what a good answer does. It warns about known mistakes, but read
-the replies too. Each run makes 11 model calls. Set `CHAT_URL` to use another server.
+the replies too. Each run makes 14 model calls, including privacy, unsupported claims and instruction overrides. Set `CHAT_URL` to use another server.
 
 `npm test` covers `shared/validators/chat.validator.ts` and `app/api/chat/route.ts`
 (rate limiting, validation, success, and error paths), same pattern as

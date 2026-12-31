@@ -4,7 +4,11 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ChatBar, { renderMessageContent } from './ChatBar';
 
+const track = vi.hoisted(() => vi.fn());
+vi.mock('@vercel/analytics', () => ({ track }));
+
 afterEach(() => {
+  track.mockReset();
   cleanup();
   vi.unstubAllGlobals();
 });
@@ -53,6 +57,11 @@ describe('ChatBar composer', () => {
 
     fireEvent.keyDown(box, { key: 'Enter' });
     await screen.findByText('Strong match on product work.');
+    const link = screen.getByRole('link', { name: 'Get in touch' });
+    link.addEventListener('click', (event) => event.preventDefault());
+    fireEvent.click(link);
+    fireEvent.click(link);
+    expect(track.mock.calls).toEqual([['Job fit submitted'], ['Job fit contact clicked']]);
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).messages[0].content).toBe(
       'How does Laura fit this role?\n\nStaff Engineer\nMust know React'
     );

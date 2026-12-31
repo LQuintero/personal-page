@@ -4,7 +4,7 @@
 
 **Live at [lauraq.co](https://lauraq.co)**
 
-I'm Laura Quintero, a product engineer and Lead Software Engineer with 10+ years of experience building software. I work across product discovery, UX, system design, and full-stack implementation. I'm interested in senior, staff, and lead product engineer roles.
+I'm Laura Quintero, a senior product engineer and Lead Software Engineer with 10+ years of experience building software. I work across product discovery, UX, system design, and full-stack implementation. I'm interested in senior, staff, and lead product engineer roles.
 
 **[Ask my AI assistant about my work](https://lauraq.co)** or paste in a job description to see how I fit. You can also [get in touch](https://lauraq.co/contact) or find me on [LinkedIn](https://www.linkedin.com/in/quinterolaura/).
 
@@ -13,7 +13,7 @@ I'm Laura Quintero, a product engineer and Lead Software Engineer with 10+ years
 1. **End-to-end product ownership.** I co-founded Eco Pass and built its two-sided marketplace from scratch, from UX and architecture to payments and iteration. At Reconstruct, I turn product priorities into inspection, measurement, and 3D navigation tools.
 2. **Applied AI and agent workflows.** I built claude-kit, a suite of Claude Code plugins that takes a ticket to a draft pull request, with an independent plan review and my approval at each decision. I also built the assistant in this repo, and semantic retrieval for Eco Pass.
 3. **System design.** The Eco Pass credit system reserves credits before spending them, so a booking can wait for a supplier without double spending. It keeps an append-only ledger, and operations are safe to retry.
-4. **Technical leadership.** I led a team of software and DevOps engineers through the design and delivery of a major cloud migration at Reconstruct. I also scope projects and review code.
+4. **Technical leadership.** At Reconstruct, I led a team of software and DevOps engineers from design through delivery. I also scope projects and review code.
 5. **Product and business judgment.** Early users found Eco Pass credits confusing, so I revised the product to explain how they worked.
 6. **Technical depth.** TypeScript, React, Node.js, PostgreSQL, and AWS.
 
@@ -24,7 +24,7 @@ I'm Laura Quintero, a product engineer and Lead Software Engineer with 10+ years
 | **Product judgment** | The chat is [part of the page](client/components/ChatBar.tsx), with starter questions and a [job description prompt](client/components/SuggestedQuestions.tsx) for hiring managers |
 | **Applied AI** | A [curated facts file](chat/facts.md) and [prompt](chat/system-prompt.md) keep answers grounded, and a [script](scripts/check-chat.mjs) prints real replies for review |
 | **System design** | [Rate limits](server/utils/rateLimiter.ts) per visitor stop abuse, and a daily limit for the whole site keeps AI costs predictable |
-| **Security and privacy** | The API key stays on the server, input is [validated](shared/validators/chat.validator.ts), and [logged questions](server/services/chatLog.service.ts) are shortened and expire after 30 days |
+| **Security and privacy** | The API key stays on the server, input is [validated](shared/validators/chat.validator.ts), and [logged questions](server/services/chatLog.service.ts) are capped at 600 characters. Each new log write triggers a cleanup attempt for entries older than 30 days |
 | **Reliability** | [Tests](client/hooks/useChatBar.test.ts) cover race conditions and failure paths, and [CI](.github/workflows/ci.yml) runs lint, type checks, and tests on every pull request |
 
 ## About this site
