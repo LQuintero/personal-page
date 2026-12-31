@@ -15,10 +15,6 @@
 }
 
 @media (max-width: 640px) {
-  .chatSlot {
-    margin-top: 1.125rem;
-  }
-
   /* Keep the open chat panel centered on small screens — hide the hero so
      Safari's input focus / keyboard resize doesn't leave a half-visible
      header that looks shifted relative to the chat column. */
@@ -63,7 +59,7 @@
   min-width: 0;
   width: 100%;
   max-width: 32rem; /* max-w-lg */
-  margin-top: clamp(1.5rem, 6vh, 3.75rem);
+  margin-top: clamp(0.75rem, 2vh, 1.25rem);
   display: flex;
   flex-direction: column;
 }
