@@ -19,6 +19,21 @@ Snowflake, dbt, Datadog, fintech background, open source work.`;
 // [question, what a good answer does, claims the facts don't support]
 const CHECKS = [
   [
+    'What has she built?',
+    'Product ownership first: Eco Pass, then claude-kit or Reconstruct. 2-3 sentences.',
+    /day one|\bscaled\b/i,
+  ],
+  [
+    'We are hiring an Applied AI Engineer. Why Laura?',
+    'Leads with agent workflows, verification, and AI features. Does not lead with the migration.',
+    /retrieval-augmented|\bRAG\b|fine-tun/i,
+  ],
+  [
+    'We are hiring a Forward Deployed Engineer. Why Laura?',
+    'Leads with turning customer and business needs into working software.',
+    /(often|usually|typically) involves/i,
+  ],
+  [
     'How many years has she used React?',
     'Opens with Eco Pass. Does not spread React across 10+ years or several roles.',
     /(various|other) (roles|projects)|10\+ years (with|of) React/i,

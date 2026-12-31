@@ -8,6 +8,15 @@ I'm Laura Quintero, a product engineer and Lead Software Engineer with 10+ years
 
 **[Ask my AI assistant about my work](https://lauraq.co)** or paste in a job description to see how I fit. You can also [get in touch](https://lauraq.co/contact) or find me on [LinkedIn](https://www.linkedin.com/in/quinterolaura/).
 
+## What I bring
+
+1. **End-to-end product ownership.** I co-founded Eco Pass and built its two-sided marketplace from scratch, from UX and architecture to payments and iteration. At Reconstruct, I turn product priorities into inspection, measurement, and 3D navigation tools.
+2. **Applied AI and agent workflows.** I built claude-kit, a suite of Claude Code plugins that takes a ticket to a draft pull request, with an independent plan review and my approval at each decision. I also built the assistant in this repo, and semantic retrieval for Eco Pass.
+3. **System design.** The Eco Pass credit system reserves credits before spending them, so a booking can wait for a supplier without double spending. It keeps an append-only ledger, and operations are safe to retry.
+4. **Technical leadership.** I led a team of software and DevOps engineers through the design and delivery of a major cloud migration at Reconstruct. I also scope projects and review code.
+5. **Product and business judgment.** Early users found Eco Pass credits confusing, so I revised the product to explain how they worked.
+6. **Technical depth.** TypeScript, React, Node.js, PostgreSQL, and AWS.
+
 ## What this repo shows
 
 | Ability | Where to look |
@@ -17,12 +26,6 @@ I'm Laura Quintero, a product engineer and Lead Software Engineer with 10+ years
 | **System design** | [Rate limits](server/utils/rateLimiter.ts) per visitor stop abuse, and a daily limit for the whole site keeps AI costs predictable |
 | **Security and privacy** | The API key stays on the server, input is [validated](shared/validators/chat.validator.ts), and [logged questions](server/services/chatLog.service.ts) are shortened and expire after 30 days |
 | **Reliability** | [Tests](client/hooks/useChatBar.test.ts) cover race conditions and failure paths, and [CI](.github/workflows/ci.yml) runs lint, type checks, and tests on every pull request |
-
-## Other work
-
-- **Reconstruct, Lead Software Engineer:** led a team of software and DevOps engineers through the design and delivery of a major cloud migration. I also work on inspection workflows, measurement tools, and 3D navigation.
-- **Eco Pass, co-founder and CTO:** built a two-sided marketplace from scratch, including a credit system with holds, an append-only ledger, and payments that are safe to retry.
-- **claude-kit:** designed and built a suite of Claude Code plugins that takes a ticket to a draft pull request, with an independent plan review and my approval at each decision.
 
 ## About this site
 

@@ -1,9 +1,10 @@
 'use client';
 
 const SUGGESTED_QUESTIONS = [
-  'What has Laura led?',
   'What has Laura built from 0→1?',
+  'How does Laura build with AI?',
   "What's Laura's strongest technical work?",
+  'What has Laura led?',
 ] as const;
 
 const styles = {
