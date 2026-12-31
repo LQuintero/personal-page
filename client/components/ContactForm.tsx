@@ -30,6 +30,8 @@ const styles = {
       'bg-red-50 border border-red-200 text-red-800 ' +
       'dark:bg-red-900/30 dark:border-red-800 dark:text-red-200 text-sm px-4 py-2.5 rounded mb-4',
   },
+  // Marked important so the error color wins over the dark: and focus: borders.
+  inputError: '!border-red-400 focus:!ring-red-400',
   fieldError: 'text-red-600 dark:text-red-400 text-sm mt-1',
   charCount: 'text-gray-500 dark:text-gray-400 text-xs mt-1',
 };
@@ -78,7 +80,7 @@ const ContactForm: React.FC = () => {
             placeholder="Who am I speaking to?"
             value={formData.name}
             onChange={handleChange}
-            className={`${styles.input} ${errors.name ? 'border-red-300 focus:ring-red-400 focus:border-red-400' : ''}`}
+            className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
             maxLength={NAME_MAX_LENGTH}
             aria-describedby={errors.name ? 'name-error' : undefined}
             aria-invalid={!!errors.name}
@@ -105,7 +107,7 @@ const ContactForm: React.FC = () => {
             value={formData.email}
             placeholder="Where can I write you back?"
             onChange={handleChange}
-            className={`${styles.input} ${errors.email ? 'border-red-300 focus:ring-red-400 focus:border-red-400' : ''}`}
+            className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
             maxLength={254}
             aria-describedby={errors.email ? 'email-error' : undefined}
             aria-invalid={!!errors.email}
@@ -126,7 +128,7 @@ const ContactForm: React.FC = () => {
             placeholder="Tell me everything"
             value={formData.message}
             onChange={handleChange}
-            className={`${styles.textarea} ${errors.message ? 'border-red-300 focus:ring-red-400 focus:border-red-400' : ''}`}
+            className={`${styles.textarea} ${errors.message ? styles.inputError : ''}`}
             rows={4}
             maxLength={MESSAGE_MAX_LENGTH}
             aria-describedby={messageDescribedBy}

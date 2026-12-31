@@ -22,8 +22,10 @@ const styles = {
   root: 'w-full min-w-0 h-full min-h-0 flex flex-col',
   row:
     'pointer-events-auto flex shrink-0 items-center gap-2 min-w-0 w-full rounded-[1.75rem] pl-5 pr-2 py-2 ' +
-    'bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 ' +
-    'focus-within:border-[#41b390]/60 transition-colors',
+    'bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/25 ' +
+    // The dark: variants are needed because dark:border-* outranks a plain focus-within:border-*.
+    'focus-within:border-[#41b390] dark:focus-within:border-[#41b390] ' +
+    'focus-within:ring-1 focus-within:ring-[#41b390] transition-colors',
   // min-w-0 lets the flex child shrink below its content width — without it,
   // long typed text (or even the placeholder on narrow phones) forces the
   // composer row wider than the viewport and the page scrolls sideways.
