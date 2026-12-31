@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { HomePageProps } from '@/client/types/HomePageProps';
 import { useChatBar } from '@/client/hooks/useChatBar';
 import List from './List';
@@ -37,10 +38,16 @@ export default function Home({ title, subtitle, focus, list }: HomePageProps) {
           <p className="font-display text-xl sm:text-2xl text-center tracking-wide mt-1.5 sm:mt-2">
             {subtitle}
           </p>
-          <p className="mt-1 max-w-2xl text-balance text-sm sm:text-base text-center text-black/70 dark:text-white/70">{focus}</p>
+          <p className="mt-2 max-w-2xl text-balance text-sm sm:text-base text-center text-black/70 dark:text-white/70">{focus}</p>
 
-          <div id="links" className="inline-block mt-2 sm:mt-2.5">
+          <div id="links" className="mt-2 flex items-center gap-3 sm:mt-2.5">
             <List items={list} isHorizontal={true} />
+            <Link
+              href="/contact"
+              className="rounded-full border border-black/30 px-4 py-1.5 text-sm font-medium transition-colors hover:border-[#41b390] focus-visible:border-[#41b390] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#41b390] dark:border-white/40 dark:hover:border-[#41b390] dark:focus-visible:border-[#41b390]"
+            >
+              Get in touch
+            </Link>
           </div>
         </div>
 

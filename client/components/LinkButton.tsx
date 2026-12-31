@@ -13,7 +13,7 @@ export default function LinkButton({ id, uri, label, ariaLabel, icon, openInNewT
       className="flex items-center p-2 hover:scale-125 transition-transform"
       aria-label={accessibleName}
     >
-      {icon && <span aria-hidden="true">{icon}</span>}
+      {icon && <span aria-hidden="true" className="flex">{icon}</span>}
       {label && <span className="ml-2">{label}</span>}
     </a>
   );

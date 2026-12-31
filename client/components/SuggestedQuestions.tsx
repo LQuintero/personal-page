@@ -15,7 +15,8 @@ const styles = {
     'text-sm leading-tight text-center whitespace-normal break-words text-black/70 dark:text-white/70 ' +
     'transition-[color,border-color] duration-150 ' +
     'hover:border-black/30 hover:text-gray-900 dark:hover:border-white/35 dark:hover:text-white ' +
-    'focus-visible:border-black/30 focus-visible:text-gray-900 dark:focus-visible:border-white/35 dark:focus-visible:text-white ' +
+    'focus-visible:border-[#41b390] focus-visible:text-gray-900 dark:focus-visible:border-[#41b390] dark:focus-visible:text-white ' +
+    'focus-visible:ring-1 focus-visible:ring-[#41b390] ' +
     'focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40',
 };
 
