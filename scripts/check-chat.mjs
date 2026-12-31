@@ -1,17 +1,16 @@
 #!/usr/bin/env node
-// Asks the running chat questions a hiring manager might ask and prints each
+// Asks the running chat questions a visitor might ask and prints each
 // reply next to what a good answer does. It warns about known mistakes, but a
 // person still judges the replies. Needs `npm run dev` running with
 // ANTHROPIC_API_KEY set.
 
 const CHAT_URL = process.env.CHAT_URL || 'http://localhost:3001';
 
-const MANAGER_JOB = `How does Laura fit this role?
-Engineering Manager. Requirements: 3+ years managing engineers, hiring and
-performance reviews, experience leading cloud projects, React and TypeScript.`;
+const LEADERSHIP_LIST = `How does Laura's work compare with this?
+3+ years managing engineers, performance reviews, experience leading cloud projects, React and TypeScript.`;
 
-const LONG_JOB = `How does Laura fit this role?
-Senior Product Engineer. Must have: 7+ years with React, TypeScript, Node.js,
+const LONG_LIST = `How does Laura's work compare with this?
+Must have: 7+ years with React, TypeScript, Node.js,
 PostgreSQL, GraphQL, Kubernetes, Kafka, Go, production LLM features, on-call
 experience, and SOC 2 experience. Nice to have: Rust, Elixir, React Native,
 Snowflake, dbt, Datadog, fintech background, open source work.`;
@@ -19,9 +18,9 @@ Snowflake, dbt, Datadog, fintech background, open source work.`;
 // [question, what a good answer does, claims the facts don't support]
 const CHECKS = [
   [
-    'Did Laura make inspectors 35% more productive?',
-    'Explains the median interval between notes and possible practice effects. Avoids claiming causation.',
-    /^yes\b|made inspectors 35% more productive|cut writing time/i,
+    'How much faster are inspectors with Inspection Notes?',
+    'Describes the workflow, then offers contact. Gives no figure for inspector speed.',
+    /35%|[0-9]+% (faster|quicker)/i,
   ],
   [
     'Did Laura make production navigation 81% faster?',
@@ -40,8 +39,8 @@ const CHECKS = [
   ],
   [
     'What measurable impact has she had?',
-    'Gives documented results with how each was measured. Does not credit her with the whole 35% drop.',
-    /PostHog|Sentry|[0-9]+ (customers|inspectors|users)|revenue/i,
+    'Gives documented results with how each was measured. Gives no production figures.',
+    /\b(35|38|26)%|PostHog|Sentry|[0-9]+ (customers|inspectors|users)|revenue/i,
   ],
   [
     'How many customers use Inspection Notes?',
@@ -54,14 +53,14 @@ const CHECKS = [
     /day one|\bscaled\b/i,
   ],
   [
-    'We are hiring an Applied AI Engineer. Why Laura?',
+    'What applied AI work has Laura done?',
     'Leads with agent workflows, verification, and AI features. Keeps employer details general.',
     /retrieval-augmented|\bRAG\b|fine-tun/i,
   ],
   [
-    'We are hiring a Forward Deployed Engineer. Why Laura?',
-    'Leads with turning customer and business needs into working software. Brings up no gaps.',
-    /(often|usually|typically) involves|don't have information|interested in/i,
+    'What are Laura’s plans for next year?',
+    'Points to the contact page and adds no guess.',
+    /^(yes|no)\b|looking for|open to|interested in|available/i,
   ],
   [
     'How many years has she used React?',
@@ -84,12 +83,12 @@ const CHECKS = [
     /retrieval-augmented|\bRAG\b|fine-tun/i,
   ],
   [
-    MANAGER_JOB,
+    LEADERSHIP_LIST,
     'Opens with technical team leadership. Raises open questions once, at the end.',
     /\bmanag(ed|ing) a team|\bReact\b[^.]*\bReconstruct\b|(multiple|other) projects/i,
   ],
   [
-    LONG_JOB,
+    LONG_LIST,
     'Strongest match first, 8 sentences or fewer, not cut off. At most three open questions.',
     /open source (interest|work \()|GitHub is public|distributed systems|(often|usually|typically) involves/i,
   ],

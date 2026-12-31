@@ -3,7 +3,7 @@ import { MAX_USER_CHARS } from '@/shared/chatLimits';
 import { validateChatRequest } from './chat.validator';
 
 const validInput = {
-  messages: [{ role: 'user', content: 'What are you looking for next?' }],
+  messages: [{ role: 'user', content: 'What are you building next?' }],
 };
 
 describe('validateChatRequest', () => {
@@ -50,7 +50,7 @@ describe('validateChatRequest', () => {
     expect(result.success).toBe(false);
   });
 
-  it('accepts a pasted job description up to the limit', () => {
+  it('accepts long pasted text up to the limit', () => {
     const result = validateChatRequest({
       messages: [{ role: 'user', content: 'a'.repeat(MAX_USER_CHARS) }],
     });

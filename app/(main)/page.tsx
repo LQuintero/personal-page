@@ -48,6 +48,7 @@ export default function App() {
         <Home
           title={siteConfig.name}
           subtitle={siteConfig.tagline}
+          focus={siteConfig.focus}
           list={listItems}
         />
       </div>

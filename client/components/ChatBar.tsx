@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Fragment, useEffect, useId, useRef, useSyncExternalStore } from 'react';
+import React, { Fragment, useEffect, useId, useRef } from 'react';
 import Link from 'next/link';
 import { track } from '@vercel/analytics';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -39,7 +39,6 @@ const styles = {
     'text-sm rounded-lg rounded-bl-sm px-3 py-2',
   bubbleUser:
     'max-w-[85%] max-h-48 min-w-0 overflow-y-auto whitespace-pre-wrap break-words bg-[#41b390] text-white text-sm rounded-lg rounded-br-sm px-3 py-2 ml-auto',
-  footer: 'pointer-events-auto mt-2 shrink-0 text-xs text-gray-500 dark:text-gray-400 text-center',
   panel:
     'pointer-events-auto mt-3 flex flex-1 min-h-0 flex-col overflow-hidden rounded-2xl ' +
     'border border-black/10 dark:border-white/10 ' +
@@ -126,20 +125,6 @@ function MessageBubble({ message, onContact }: { message: DisplayMessage; onCont
   );
 }
 
-// Matches Tailwind's sm breakpoint.
-const WIDE_SCREEN_QUERY = '(min-width: 640px)';
-
-function subscribeToWideScreen(onChange: () => void) {
-  if (typeof window.matchMedia !== 'function') return () => {};
-  const query = window.matchMedia(WIDE_SCREEN_QUERY);
-  query.addEventListener('change', onChange);
-  return () => query.removeEventListener('change', onChange);
-}
-
-function isWideScreen() {
-  return typeof window.matchMedia === 'function' && window.matchMedia(WIDE_SCREEN_QUERY).matches;
-}
-
 function TypingIndicator() {
   return (
     <div className={styles.bubbleAssistant}>
@@ -221,16 +206,12 @@ const ChatBar: React.FC<ChatBarProps> = ({ chat }) => {
     void sendMessage();
   };
 
-  const isWide = useSyncExternalStore(subscribeToWideScreen, isWideScreen, () => false);
   const atCap = messages.length >= MAX_CHAT_MESSAGES;
   const placeholder = atCap
     ? 'Clear to continue'
     : hasStarted
       ? 'Ask a follow-up...'
-      : isWide
-        ? 'Ask about my work, or paste a job description'
-        : // The long version is cut off on phones.
-          'Ask about my work';
+      : 'Ask about my work';
 
   const showPanel = isOpen && hasStarted;
   const showCollapsedHint = hasStarted && !isOpen;
@@ -333,23 +314,10 @@ const ChatBar: React.FC<ChatBarProps> = ({ chat }) => {
         </div>
       )}
 
-      {showCollapsedHint ? (
+      {showCollapsedHint && (
         <button type="button" className={styles.reopenHint} onClick={openChat}>
           Show conversation
         </button>
-      ) : (
-        !showPanel && (
-          <p className={styles.footer}>
-            Prefer email?{' '}
-            <Link
-              href="/contact"
-              onClick={trackContact}
-              className="underline hover:text-gray-700 dark:hover:text-gray-200"
-            >
-              Get in touch
-            </Link>
-          </p>
-        )
       )}
     </div>
   );

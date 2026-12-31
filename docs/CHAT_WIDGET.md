@@ -6,8 +6,8 @@ Visitors ask about Laura's work, and answers are grounded entirely in `chat/fact
 
 ## Why it's here
 
-This feature is itself evidence of product engineering: it's not just a
-resume claim, it's a shipped, tested, guarded feature a recruiter can use.
+This feature is itself evidence of product engineering: it's a
+shipped, tested, guarded feature that visitors can use.
 
 ## How it works
 
@@ -105,8 +105,8 @@ answered, partial, redirected and unanswered turns. Only answered turns
 set the legacy answered flag to true. Review samples before drawing
 conclusions about quality.
 
-Logs include up to 600 characters per question, which may include an entire
-short job description. Each write attempts to prune entries older than 30
+Logs include up to 600 characters per question, which may include
+pasted text. Each write attempts to prune entries older than 30
 days. Idle periods or failures can delay deletion. Logging is best-effort: it no-ops in development when the Upstash env
 vars aren't set, and any Redis failure is swallowed so it can never break
 a chat reply. Rate-limited and invalid requests are not logged.
@@ -167,7 +167,7 @@ After changing anything in `chat/`, also check the real replies. With
 npm run check-chat
 ```
 
-It asks questions a hiring manager might ask and prints each reply next to
+It asks questions a visitor might ask and prints each reply next to
 what a good answer does. It warns about known mistakes, but read
 the replies too. Each run makes 20 model calls, including privacy, unsupported claims and instruction overrides. Set `CHAT_URL` to use another server. A full run uses the entire 20-request per-IP allowance on a rate-limited server.
 

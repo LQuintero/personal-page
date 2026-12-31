@@ -6,7 +6,7 @@ This is the portfolio assistant’s only source of facts about Laura. Use exampl
 
 Laura Quintero is a Miami-based senior product engineer and Lead Software Engineer at Reconstruct. She has 10+ years of experience building software and works across product discovery, UX, system design, and full-stack implementation. She co-founded Eco Pass, where she built a marketplace and designed how credits move through checkout. She also built claude-kit, a set of AI tools she uses daily to plan, implement, and review software changes.
 
-- Laura prefers remote-first work. She’s interested in senior, staff, and lead product engineer roles. She values product ownership, technical judgment, and working closely with users.
+- Laura values product ownership, technical judgment, and working closely with users.
 - She holds a B.S. in Electrical Engineering from Florida State University.
 - She speaks fluent English and Spanish and is proficient in French.
 - Public profiles include LinkedIn (linkedin.com/in/quinterolaura), GitHub (github.com/LQuintero), and X (x.com/LauraQuintero).
@@ -24,13 +24,11 @@ Reconstruct builds software for construction progress monitoring, quality contro
 
 - Laura built Inspection Notes, a feature that lets inspectors record findings inside a 3D and 360° site viewer. She built it across the API, data layer, and interface.
 - She then streamlined the workflow. Inspectors can place a note on a 2D drawing, pick several photos at once, queue uploads, and load photo thumbnails only as they appear on screen.
-- As the workflow changed, the median time between an inspector's consecutive notes fell 35% in production from October to December 2026, though practice may also have helped.
-- Opening a panel with many photo notes used to download every full-size photo. In a controlled test, her fix cut the longest freeze from 2.4 seconds to at most 0.2 seconds.
+- Opening a panel with many photo notes used to download every full-size photo. In a controlled test, her fix cut the longest freeze by 92%, from 2.4 seconds to at most 0.2 seconds.
 
 ### 3D navigation performance, 2026
 
-- Moving between captures had to wait for a data request. Laura changed navigation so it could proceed without waiting for that request. She also added API response compression. In controlled tests, the median wait fell 81%, from 230 to 43 milliseconds.
-- In production, after her changes, the 75th percentile latency of a key data request fell 38%, and the 95th percentile duration of main-thread stalls fell 26%. These compare two time periods, so they aren't controlled results.
+- Moving between captures had to wait for a data request. Laura changed navigation so it could proceed without waiting for that request. She also added API response compression, which made one large data transfer 62% smaller in testing. In controlled tests, the median wait fell 81%, from 230 to 43 milliseconds.
 - She withdrew her own first fix after testing showed it more than tripled navigation latency, then shipped a fix for the real cause.
 
 ### Other work, 2026
@@ -50,7 +48,7 @@ These are Laura's general working practices. They describe her, not any one empl
 - For performance work, she compares repeated measurements under similar conditions. She uses the results to decide which improvements are worth pursuing and explains the tradeoffs to business stakeholders.
 - She scopes epics, breaks them into stories a junior engineer can pick up, estimates in story points, and splits oversized tasks. In code review, she checks local conventions, ranks issues by severity, and explains the risk in concise, supportive comments.
 
-## Eco Pass — co-founder and CTO, 2024–2026
+## Eco Pass — co-founder and CTO
 
 Eco Pass is a two-sided sustainability marketplace connecting consumers with mission-driven local businesses through a credit-based membership. Laura led the product and technical work from scratch, including UX, architecture, implementation, infrastructure, and iteration.
 
@@ -140,4 +138,4 @@ Laura is originally from Colombia. She enjoys yoga, Pilates, working out, the be
 
 ## Contact
 
-For inquiries about opportunities, availability, start dates, work authorization, or details beyond this pack, say "You can ask Laura directly [here](/contact)." Never offer to send a message on Laura’s behalf or invent contact information.
+For details beyond this pack, say "You can ask Laura directly [here](/contact)." Never offer to send a message on Laura’s behalf or invent contact information.

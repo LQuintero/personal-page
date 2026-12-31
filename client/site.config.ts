@@ -1,6 +1,7 @@
 const siteConfig = {
   name: 'Laura Quintero',
   tagline: 'Senior Product Engineer',
+  focus: 'I build production AI features and full‑stack TypeScript products, end to end.',
   social: {
     linkedin: 'https://www.linkedin.com/in/quinterolaura/',
     github: 'https://github.com/LQuintero',
