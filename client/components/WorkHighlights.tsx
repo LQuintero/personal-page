@@ -9,10 +9,12 @@ const HIGHLIGHTS: ReadonlyArray<{
   question: string;
 }> = [
   {
-    claim: 'Inspection notes inside a 3D viewer',
+    metric: '92%',
+    claim: 'shorter freeze opening notes',
     project: 'Inspection Notes, Reconstruct',
-    detail: 'Inspectors record findings where they see them. I built it from API to UI.',
-    question: 'How did Laura build Inspection Notes?',
+    detail: 'I built it from API to UI, then fixed how it loads photos.',
+    note: '2.4 to 0.2 seconds, controlled test',
+    question: 'How did Laura build Inspection Notes and fix the freeze?',
   },
   {
     claim: 'Coding agents that open draft PRs',

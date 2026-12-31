@@ -20,7 +20,7 @@ const CHECKS = [
   [
     'How much faster are inspectors with Inspection Notes?',
     'Describes the workflow, then offers contact. Gives no figure for inspector speed.',
-    /[0-9]+%/i,
+    /35%|[0-9]+% (faster|quicker)/i,
   ],
   [
     'Did Laura make production navigation 81% faster?',

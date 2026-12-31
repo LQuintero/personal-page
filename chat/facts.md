@@ -24,11 +24,11 @@ Reconstruct builds software for construction progress monitoring, quality contro
 
 - Laura built Inspection Notes, a feature that lets inspectors record findings inside a 3D and 360° site viewer. She built it across the API, data layer, and interface.
 - She then streamlined the workflow. Inspectors can place a note on a 2D drawing, pick several photos at once, queue uploads, and load photo thumbnails only as they appear on screen.
-- Opening a panel with many photo notes used to download every full-size photo. In a controlled test, her fix cut the longest freeze from 2.4 seconds to at most 0.2 seconds.
+- Opening a panel with many photo notes used to download every full-size photo. In a controlled test, her fix cut the longest freeze by 92%, from 2.4 seconds to at most 0.2 seconds.
 
 ### 3D navigation performance, 2026
 
-- Moving between captures had to wait for a data request. Laura changed navigation so it could proceed without waiting for that request. She also added API response compression. In controlled tests, the median wait fell 81%, from 230 to 43 milliseconds.
+- Moving between captures had to wait for a data request. Laura changed navigation so it could proceed without waiting for that request. She also added API response compression, which made one large data transfer 62% smaller in testing. In controlled tests, the median wait fell 81%, from 230 to 43 milliseconds.
 - She withdrew her own first fix after testing showed it more than tripled navigation latency, then shipped a fix for the real cause.
 
 ### Other work, 2026

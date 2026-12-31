@@ -10,7 +10,7 @@ I built this site so people can ask about my work and the specific decisions beh
 
 ## Selected work
 
-- **Product ownership · Reconstruct.** I built Inspection Notes across the API, data layer and interface of a 3D site viewer, then streamlined how inspectors capture findings.
+- **Product ownership · Reconstruct.** I built Inspection Notes across the API, data layer and interface of a 3D site viewer, then streamlined how inspectors capture findings. Loading photo thumbnails only when they appear cut the longest freeze 92% in a controlled test, from 2.4 to 0.2 seconds.
 - **Performance · Reconstruct.** I withdrew my first fix after a benchmark showed it slowed navigation. I then changed the viewer so it could move between captures without waiting for a data request. In controlled tests, the median wait fell 81%, from 230 to 43 ms.
 - **Product and system design · Eco Pass.** As co-founder and CTO, I built a marketplace from scratch. Bookings could wait on supplier confirmation, so I separated credit holds from final charges to prevent double spending. When early users found credits confusing, I revised the experience to explain them.
 - **Technical leadership · Reconstruct.** I led the technical design and delivery of a major cloud migration, guiding a team of software and DevOps engineers through implementation.
