@@ -1,23 +1,23 @@
 const HIGHLIGHTS = [
   {
-    result: '35% less time per note',
+    result: '35% less time between notes',
     project: 'Inspection Notes, Reconstruct',
-    detail: 'Median, Oct to Dec 2026, as I streamlined the feature I built.',
+    detail: 'I built the workflow end to end. The median interval fell from October to December 2026.',
   },
   {
-    result: '81% shorter wait',
+    result: 'AI-assisted engineering',
+    project: 'claude-kit',
+    detail: 'I built agents that plan, implement and review changes. I approve plans and review draft PRs.',
+  },
+  {
+    result: '81% shorter navigation wait',
     project: '3D navigation, Reconstruct',
-    detail: 'Removed a blocking request. Measured in controlled tests.',
+    detail: 'I took a data request off the critical path. Median wait fell from 230 to 43 ms in controlled tests.',
   },
   {
     result: '0→1 marketplace',
     project: 'Eco Pass, co-founder and CTO',
-    detail: 'Built from scratch, with credit holds that prevent double spending.',
-  },
-  {
-    result: 'Ticket to draft PR',
-    project: 'claude-kit',
-    detail: 'Agents plan, build, and review. I make the decisions.',
+    detail: 'I built a marketplace with credit holds that prevent double spending while suppliers confirm bookings.',
   },
 ] as const;
 

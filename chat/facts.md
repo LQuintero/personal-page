@@ -22,23 +22,22 @@ Reconstruct builds software for construction progress monitoring, quality contro
 
 ### Inspection Notes, 2026
 
-- Laura built Inspection Notes, a feature that lets inspectors record findings inside a 3D and 360° site viewer. She built it across the API, data layer, and interface, and wrote about 90% of its commits.
+- Laura built Inspection Notes, a feature that lets inspectors record findings inside a 3D and 360° site viewer. She built it across the API, data layer, and interface.
 - She then streamlined the workflow. Inspectors can place a note on a 2D drawing, pick several photos at once, queue uploads, and load photo thumbnails only as they appear on screen.
-- The median time between one note and the next fell 35% from October to December 2026. Those changes shipped during that period. Inspectors also gained practice, so the changes may not explain the whole drop.
-- Opening a panel with many photo notes used to download every full-size photo. In a controlled test, her fix cut the longest freeze from 2.4 seconds to under 0.2 seconds.
+- In production, the median interval between consecutive notes by the same inspector fell 35% from October to December 2026. The workflow changed during this period and practice may also have helped. The interval does not measure active writing time or overall productivity.
+- Opening a panel with many photo notes used to download every full-size photo. In a controlled test, her fix cut the longest freeze from 2.4 seconds to at most 0.2 seconds.
 
 ### 3D navigation performance, 2026
 
-- Moving between captures had to wait for a data request. Laura found the cause, removed the wait, and compressed the API's responses. In controlled tests, the median wait fell 81%, from 230 to 43 milliseconds.
-- In production, after her changes, a key data request became 38% faster at the 75th percentile, and the longest browser stalls became 26% shorter at the 95th percentile. These compare two time periods, so they aren't controlled results.
-- She withdrew her own first fix after testing showed it made navigation more than three times slower, then shipped a fix for the real cause.
+- Moving between captures had to wait for a data request. Laura changed navigation so it could proceed without waiting for that request. She also added API response compression. In controlled tests, the median wait fell 81%, from 230 to 43 milliseconds.
+- In production, after her changes, the 75th percentile latency of a key data request fell 38%, and the 95th percentile duration of main-thread stalls fell 26%. These compare two time periods, so they aren't controlled results.
+- She withdrew her own first fix after testing showed it more than tripled navigation latency, then shipped a fix for the real cause.
 
 ### Other work, 2026
 
 - She built 2D and 3D measurement tools, including geodesic math, measuring on drawings, and editing saved measurements.
 - She introduced product analytics and defined event conventions that two applications share. She counts only actions the server confirmed.
 - She extended type checking to the tests in every package of a TypeScript monorepo, and fixed accessibility issues against the WCAG AA standard.
-- She merged 14 pull requests from mid-May to August 2026, and 118 from September to December. Over that time she got to know the codebase and built an AI-assisted workflow, so both contributed.
 
 These are the only facts to share about Reconstruct. Keep project examples from other sections separate. For further details, invite the visitor to contact Laura [here](/contact).
 

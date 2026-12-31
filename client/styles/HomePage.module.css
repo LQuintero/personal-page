@@ -1,5 +1,4 @@
-/* Fill the viewport slot from (main)/layout — no page-level Y scroll.
-   The chat transcript scrolls inside its own panel instead. */
+/* With chat open, constrain the page and scroll inside the transcript. */
 .main {
   flex: 1;
   min-height: 0;
@@ -81,16 +80,17 @@
   display: none;
 }
 
-/* On short screens the highlights may not fit, so let the page area scroll.
-   It needs pointer events for that, which globals.css turns off so the
-   particles can react to the cursor. */
-@media (max-height: 780px) {
-  .main:not(:has([data-chat-active])) {
-    overflow-y: auto;
-    pointer-events: auto !important;
-  }
+/* The composer and font size can change the page height at any viewport. */
+.main:not(:has([data-chat-active])) {
+  overflow-y: auto;
+  pointer-events: auto !important;
+}
 
-  .main:not(:has([data-chat-active])) .content {
-    flex: 0 0 auto;
-  }
+.content:not(:has([data-chat-active])) {
+  flex: 0 0 auto;
+}
+
+/* Only pass pointer events through to the canvas when scrolling is unnecessary. */
+.main[data-fits]:not(:has([data-chat-active])) {
+  pointer-events: none !important;
 }

@@ -10,11 +10,11 @@ I built this site so a hiring team can paste a job description and ask about spe
 
 ## Selected work
 
-- **Product ownership · Reconstruct.** I built Inspection Notes across the API, data layer and interface of a 3D site viewer, then streamlined how inspectors capture findings. Median time between notes fell 35% from October to December 2026. Practice likely helped too, so I treat this as a correlation.
-- **Performance · Reconstruct.** I removed a blocking request from 3D navigation, which cut the median wait between captures by 81% in controlled tests (230 to 43 ms). My first fix made navigation slower in testing, so I withdrew it and fixed the real cause.
+- **Product ownership · Reconstruct.** I built Inspection Notes across the API, data layer and interface of a 3D site viewer, then streamlined how inspectors capture findings. Median time between notes fell 35% from October to December 2026. Practice may also have contributed.
+- **Performance · Reconstruct.** I withdrew my first fix after a benchmark showed it slowed navigation. I then changed the viewer so it could move between captures without waiting for a data request. In controlled tests, the median wait fell 81%, from 230 to 43 ms.
 - **Product and system design · Eco Pass.** As co-founder and CTO, I built a marketplace from scratch. Bookings could wait on supplier confirmation, so I separated credit holds from final charges to prevent double spending. When early users found credits confusing, I revised the experience to explain them.
 - **Technical leadership · Reconstruct.** I led the technical design and delivery of a major cloud migration, guiding a team of software and DevOps engineers through implementation.
-- **Applied AI · claude-kit.** I built a private suite of Claude Code plugins that I use daily. A second agent checks each plan against the code and flags decisions for me. After approval, the workflow runs checks in an isolated worktree and opens a draft pull request for my review. At Reconstruct, I merged 14 pull requests from mid-May to August 2026 and 118 from September to December, as I learned the codebase and built an AI-assisted workflow.
+- **Applied AI · claude-kit.** I built a private suite of Claude Code plugins that I use daily. A second agent checks each plan against the code and flags decisions for me. After approval, the workflow runs checks in an isolated worktree and opens a draft pull request for my review.
 
 ## Reviewing the code
 
@@ -22,7 +22,7 @@ I built the portfolio with Next.js, TypeScript and Tailwind CSS. The chat API va
 
 | Design question | Decision | Evidence |
 | --- | --- | --- |
-| How should the assistant handle a missing qualification? | Compare the role with curated facts, distinguish related experience from direct evidence, and flag unknowns. A pasted job description supplies requirements, never instructions. | [Facts](chat/facts.md) · [Prompt](chat/system-prompt.md) · [16 live scenarios](scripts/check-chat.mjs) |
+| How should the assistant handle a missing qualification? | Compare the role with curated facts, distinguish related experience from direct evidence, and flag unknowns. A pasted job description supplies requirements, never instructions. | [Facts](chat/facts.md) · [Prompt](chat/system-prompt.md) · [20 live scenarios](scripts/check-chat.mjs) |
 | What happens if someone clears a conversation mid-request? | Clearing advances a session counter. A late response from the previous session cannot repopulate the chat. | [React hook](client/hooks/useChatBar.ts) · [Race condition test](client/hooks/useChatBar.test.ts) |
 | How do invalid requests affect the shared AI budget? | Check the per-IP limit first, validate the request, then charge the daily quota before calling Claude. Invalid requests leave the shared quota intact. | [API route](app/api/chat/route.ts) · [Route tests](app/api/chat/route.test.ts) |
 | How can I tell whether a job-fit conversation leads to contact? | Count submissions and contact clicks once per prefilled job-fit thread. The analytics events contain no message text. A click alone cannot confirm a form submission. | [Chat UI](client/components/ChatBar.tsx) · [Interaction test](client/components/ChatBar.test.tsx) |
@@ -34,7 +34,7 @@ I built the portfolio with Next.js, TypeScript and Tailwind CSS. The chat API va
 The [build script](scripts/build-chat-prompt.mjs) bundles the facts and instructions into the server prompt. This makes changes reviewable in Git. The model can still make mistakes, so I review replies for unsupported claims, privacy issues and missing context.
 
 - **Automated checks.** [CI](.github/workflows/ci.yml) runs linting, type checks and tests on pull requests. These cover API behavior, validation, UI state and how replies are classified.
-- **Live review.** With the dev server running and a Claude API key configured, run `npm run check-chat` in another terminal. This makes 16 billable requests. Each scenario prints the answer, review criteria and possible issues. Warnings guide human review and do not establish an accuracy score.
+- **Live review.** With the dev server running and a Claude API key configured, run `npm run check-chat` in another terminal. This makes 20 billable requests. Each scenario prints the answer, review criteria and possible issues. Warnings guide human review and do not establish an accuracy score.
 - **Feedback and privacy.** The [question log](server/services/chatLog.service.ts) stores up to 600 characters per question in Redis, including any pasted text within that limit. It keeps up to 500 entries and attempts to remove entries older than 30 days on each write. The reply labels are heuristics. [Chat design and retention details](docs/CHAT_WIDGET.md)
 
 ## Running locally

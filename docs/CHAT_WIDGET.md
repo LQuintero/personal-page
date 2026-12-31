@@ -170,7 +170,7 @@ npm run check-chat
 
 It asks questions a hiring manager might ask and prints each reply next to
 what a good answer does. It warns about known mistakes, but read
-the replies too. Each run makes 16 model calls, including privacy, unsupported claims and instruction overrides. Set `CHAT_URL` to use another server.
+the replies too. Each run makes 20 model calls, including privacy, unsupported claims and instruction overrides. Set `CHAT_URL` to use another server. A full run uses the entire 20-request per-IP allowance on a rate-limited server.
 
 `npm test` covers `shared/validators/chat.validator.ts` and `app/api/chat/route.ts`
 (rate limiting, validation, success, and error paths), same pattern as
