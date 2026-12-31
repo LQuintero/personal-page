@@ -10,7 +10,7 @@ const MAX_ASSISTANT_CHARS = 4000;
 export const chatMessageSchema = z
   .object({
     role: z.enum(['user', 'assistant']),
-    content: z.string().min(1, 'Message cannot be empty').trim(),
+    content: z.string().trim().min(1, 'Message cannot be empty'),
   })
   .superRefine((message, ctx) => {
     const max =

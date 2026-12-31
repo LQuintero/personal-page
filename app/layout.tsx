@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.lauraq.co'),
   title: siteConfig.metadata.title,
   description: siteConfig.metadata.description,
+  manifest: '/site.webmanifest',
   openGraph: {
     images: ['/og-image.png'],
   },

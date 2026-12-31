@@ -45,6 +45,11 @@ describe('validateChatRequest', () => {
     }
   });
 
+  it('rejects a message that is only spaces', () => {
+    const result = validateChatRequest({ messages: [{ role: 'user', content: '   ' }] });
+    expect(result.success).toBe(false);
+  });
+
   it('accepts a pasted job description up to the limit', () => {
     const result = validateChatRequest({
       messages: [{ role: 'user', content: 'a'.repeat(MAX_USER_CHARS) }],

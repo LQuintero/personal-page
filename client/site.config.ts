@@ -7,7 +7,7 @@ const siteConfig = {
     twitter: 'https://x.com/LauraQuintero',
   },
   metadata: {
-    title: 'Laura Quintero',
+    title: 'Laura Quintero | Product Engineer',
     description: 'Product engineer in Miami and Lead Software Engineer at Reconstruct. Ask my AI assistant about my work, from product decisions to system design.',
   },
 };
