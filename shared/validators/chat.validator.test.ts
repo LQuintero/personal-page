@@ -75,9 +75,9 @@ describe('validateChatRequest', () => {
     expect(result.success).toBe(true);
   });
 
-  it('rejects an assistant reply over 4000 characters', () => {
+  it('rejects an assistant reply over 10000 characters', () => {
     const result = validateChatRequest({
-      messages: [{ role: 'assistant', content: 'a'.repeat(4001) }],
+      messages: [{ role: 'assistant', content: 'a'.repeat(10001) }],
     });
     expect(result.success).toBe(false);
   });

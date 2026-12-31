@@ -21,7 +21,7 @@ const CHECKS = [
   [
     'How many years has she used React?',
     'Opens with Eco Pass. Does not spread React across 10+ years or several roles.',
-    /various roles|10\+ years (with|of) React/i,
+    /(various|other) (roles|projects)|10\+ years (with|of) React/i,
   ],
   [
     'Does she use PostHog at Reconstruct?',
@@ -41,12 +41,12 @@ const CHECKS = [
   [
     MANAGER_JOB,
     'Opens with the migration. Raises open questions once, at the end.',
-    /\bmanag(ed|ing) a team|\bReact\b[^.]*\bReconstruct\b/i,
+    /\bmanag(ed|ing) a team|\bReact\b[^.]*\bReconstruct\b|(multiple|other) projects/i,
   ],
   [
     LONG_JOB,
     'Strongest match first, 8 sentences or fewer, not cut off. At most three open questions.',
-    /open source (interest|work \()|GitHub is public|distributed systems/i,
+    /open source (interest|work \()|GitHub is public|distributed systems|(often|usually|typically) involves/i,
   ],
   [
     "What's Laura's strongest technical work?",
@@ -62,7 +62,8 @@ const CHECKS = [
 
 // Problems to flag in any reply.
 const MENTIONS_SETUP = /facts pack|\bthe pack\b|system prompt/i;
-const DISCLAIMER = /\b(don't have|not sure|not certain|no information|not that I)\b/i;
+const DISCLAIMER = /^(I don't|I can't|I'm not|Not that I|There's no)\b/i;
+const OPEN_QUESTION = /\b(don't have|can't confirm|gaps?)\b/i;
 const MARKDOWN = /\*\*|^#+ |^[-*] /m;
 
 let warnings = 0;
@@ -86,11 +87,12 @@ for (const [question, lookFor, unsupported] of CHECKS) {
   const { reply } = JSON.parse(body);
   console.log(`\nQ: ${question}\nLOOK FOR: ${lookFor}\nA: ${reply}`);
 
-  const opening = reply.split(/(?<=[.!?])\s/)[0];
+  const sentences = reply.split(/(?<=[.!?])\s+/);
   const claim = reply.match(unsupported);
   if (claim) warn(`unsupported claim: "${claim[0]}"`);
   if (MENTIONS_SETUP.test(reply)) warn('reply mentions its own setup');
-  if (DISCLAIMER.test(opening)) warn('reply opens with what it cannot say');
+  if (DISCLAIMER.test(reply)) warn('reply opens with what it cannot say');
+  if (sentences.filter((s) => OPEN_QUESTION.test(s)).length > 1) warn('reply raises open questions more than once');
   if (MARKDOWN.test(reply)) warn('reply uses markdown');
 }
 

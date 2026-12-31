@@ -11,10 +11,18 @@ const DEFAULT_MODEL = 'claude-haiku-4-5-20251001';
 // should rarely hit it (an abrupt mid-sentence cutoff is worse than a
 // slightly-too-long answer, so don't set this too tight).
 const MAX_TOKENS = 600;
+// Newer models think before they answer, and thinking counts toward
+// max_tokens, so they need more room for the same length of reply.
+const MAX_TOKENS_WITH_THINKING = 2000;
 const REQUEST_TIMEOUT_MS = 15_000;
 
 function getModel(): string {
   return process.env.CHAT_MODEL || DEFAULT_MODEL;
+}
+
+function getLengthSettings(model: string) {
+  if (model.startsWith('claude-haiku-4-5')) return { max_tokens: MAX_TOKENS };
+  return { max_tokens: MAX_TOKENS_WITH_THINKING, output_config: { effort: 'low' } };
 }
 
 function getApiKey(): string {
@@ -39,6 +47,7 @@ export interface GetChatReplyResult {
 export async function getChatReply(messages: ChatMessage[]): Promise<GetChatReplyResult> {
   try {
     const apiKey = getApiKey();
+    const model = getModel();
 
     const response = await fetch(ANTHROPIC_API_URL, {
       method: 'POST',
@@ -49,8 +58,8 @@ export async function getChatReply(messages: ChatMessage[]): Promise<GetChatRepl
         'anthropic-version': ANTHROPIC_VERSION,
       },
       body: JSON.stringify({
-        model: getModel(),
-        max_tokens: MAX_TOKENS,
+        model,
+        ...getLengthSettings(model),
         system: SYSTEM_PROMPT,
         messages: messages.map(({ role, content }) => ({ role, content })),
       }),
