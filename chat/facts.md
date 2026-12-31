@@ -24,7 +24,7 @@ Reconstruct builds software for construction progress monitoring, quality contro
 
 - Laura built Inspection Notes, a feature that lets inspectors record findings inside a 3D and 360° site viewer. She built it across the API, data layer, and interface.
 - She then streamlined the workflow. Inspectors can place a note on a 2D drawing, pick several photos at once, queue uploads, and load photo thumbnails only as they appear on screen.
-- In production, the median interval between consecutive notes by the same inspector fell 35% from October to December 2026. The workflow changed during this period and practice may also have helped. The interval does not measure active writing time or overall productivity.
+- As the workflow changed, the median time between an inspector's consecutive notes fell 35% in production from October to December 2026, though practice may also have helped.
 - Opening a panel with many photo notes used to download every full-size photo. In a controlled test, her fix cut the longest freeze from 2.4 seconds to at most 0.2 seconds.
 
 ### 3D navigation performance, 2026
