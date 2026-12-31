@@ -53,6 +53,12 @@ describe('validateContactForm', () => {
     expect(result.success).toBe(false);
   });
 
+  it('rejects a name or message that is only spaces', () => {
+    const blank = ' '.repeat(12);
+    expect(validateContactForm({ ...validInput, name: blank }).success).toBe(false);
+    expect(validateContactForm({ ...validInput, message: blank }).success).toBe(false);
+  });
+
   it('trims whitespace from name and message', () => {
     const result = validateContactForm({
       ...validInput,

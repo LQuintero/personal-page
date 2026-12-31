@@ -45,6 +45,11 @@ describe('validateChatRequest', () => {
     }
   });
 
+  it('rejects a message that is only spaces', () => {
+    const result = validateChatRequest({ messages: [{ role: 'user', content: '   ' }] });
+    expect(result.success).toBe(false);
+  });
+
   it('accepts a pasted job description up to the limit', () => {
     const result = validateChatRequest({
       messages: [{ role: 'user', content: 'a'.repeat(MAX_USER_CHARS) }],
@@ -70,9 +75,9 @@ describe('validateChatRequest', () => {
     expect(result.success).toBe(true);
   });
 
-  it('rejects an assistant reply over 4000 characters', () => {
+  it('rejects an assistant reply over 10000 characters', () => {
     const result = validateChatRequest({
-      messages: [{ role: 'assistant', content: 'a'.repeat(4001) }],
+      messages: [{ role: 'assistant', content: 'a'.repeat(10001) }],
     });
     expect(result.success).toBe(false);
   });

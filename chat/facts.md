@@ -4,7 +4,7 @@ This is the portfolio assistant’s only source of facts about Laura. Use exampl
 
 ## Who Laura is
 
-Laura Quintero is a Miami-based product engineer and Lead Software Engineer at Reconstruct. She has 10+ years of experience building software and works across product discovery, UX, system design, and full-stack implementation. She co-founded Eco Pass, where she built a marketplace and designed how credits move through checkout. She also built claude-kit, a set of AI tools she uses daily to plan, implement, and review software changes.
+Laura Quintero is a Miami-based senior product engineer and Lead Software Engineer at Reconstruct. She has 10+ years of experience building software and works across product discovery, UX, system design, and full-stack implementation. She co-founded Eco Pass, where she built a marketplace and designed how credits move through checkout. She also built claude-kit, a set of AI tools she uses daily to plan, implement, and review software changes.
 
 - Laura prefers remote-first work. She’s interested in senior, staff, and lead product engineer roles. She values product ownership, technical judgment, and working closely with users.
 - She holds a B.S. in Electrical Engineering from Florida State University.
@@ -15,7 +15,7 @@ Laura Quintero is a Miami-based product engineer and Lead Software Engineer at R
 
 Reconstruct builds software for construction progress monitoring, quality control, and facility inspection. Laura is Lead Software Engineer there and has worked at the company since 2020.
 
-- She led the design and delivery of a major cloud migration, leading a team of software and DevOps engineers.
+- She led the technical design and delivery of a major cloud migration, guiding a team of software and DevOps engineers through implementation.
 - She translates high-level product priorities into user flows, interaction design, technical decisions, and working software. She owns those decisions within her scope and incorporates feedback from teammates.
 - She collaborates with sales to understand customer needs, leadership on product direction, and machine learning engineers on how people use ML results.
 - Her work includes inspection workflows, measurement tools, 3D navigation, accessibility, and application performance.
@@ -23,6 +23,8 @@ Reconstruct builds software for construction progress monitoring, quality contro
 These are the only facts to share about Reconstruct. Keep project examples from other sections separate. For further details, invite the visitor to contact Laura [here](/contact).
 
 ## How she works and leads
+
+These are Laura's general working practices. They describe her, not any one employer.
 
 - Laura starts by defining what someone needs to accomplish. She maps the flow, prototypes it, and shares it for feedback. She revisits the design once people can try the working feature.
 - She weighs user needs, business priorities, and likely impact when deciding what to build. She uses PostHog to understand usage and drop-off. She defines events around distinct actions so viewing an item and editing it can be measured separately.
@@ -48,7 +50,7 @@ Eco Pass is a two-sided sustainability marketplace connecting consumers with mis
 
 ## Applied AI and developer tools — claude-kit, 2026
 
-Laura designed and built claude-kit, a private suite of five Claude Code plugins with 16 skills and a reviewer subagent. She uses it daily in her engineering work. The workflow takes a ticket to a draft pull request while keeping decisions and final review with Laura.
+Laura designed and built claude-kit, a private suite of five Claude Code plugins with 16 skills and a reviewer subagent. She built it for herself and uses it daily. The workflow takes a ticket to a draft pull request while keeping decisions and final review with Laura.
 
 - Planning starts with the ticket and the code it affects. A separate reviewer checks the plan against the code with fresh context. It flags decisions for Laura and records which parts of the plan depend on each answer. Unrelated issues stay outside the proposed change.
 - After approval, implementation runs in an isolated Git worktree. It checks types, lint, tests, and whether the diff stays within scope. Automated review checks the change and subsequent fixes. Laura reviews the draft herself before marking it ready.
@@ -61,8 +63,11 @@ Laura designed and built claude-kit, a private suite of five Claude Code plugins
 
 Laura designed and built the chat visitors are using. She placed it inline on the homepage so people could explore her work through conversation as part of the page.
 
-- The assistant uses a curated facts pack. A build script combines the facts and system prompt before the application runs.
+- The assistant is an LLM feature built on the Claude API. It answers only from information Laura chose to share, and invites visitors to contact her about anything else.
 - Laura built it with Next.js, a dedicated API route, shared Zod validation, rate limiting, privacy guardrails, and defenses against prompt injection.
+- A limit per visitor stops one person from flooding the chat. A separate daily limit for the whole site keeps the AI bill predictable, because limits per visitor alone don't cap total cost.
+- Laura reviews logged questions to find gaps in the assistant’s answers.
+- If someone clears the conversation while a reply is loading, the late reply is discarded. An automated test covers this case.
 - She tested conversations and adjusted the prompt, response length, and formatting based on what she observed.
 
 ## Earlier work
@@ -100,6 +105,8 @@ Laura designed and built the chat visitors are using. She placed it inline on th
 - Worked on automated detection of Medical Device Reportable conditions.
 
 ## Skills across Laura’s work
+
+This list covers her whole career. It doesn't say where she used each skill.
 
 - Product and UX include user flows, prototyping, design systems, prioritization, product analytics, and cross-functional collaboration.
 - Frontend experience includes TypeScript, React, Next.js, Vue.js, Three.js, WebGL, HTML, CSS, and Tailwind CSS.

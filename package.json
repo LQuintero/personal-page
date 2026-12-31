@@ -7,10 +7,11 @@
   },
   "scripts": {
     "predev": "node scripts/build-chat-prompt.mjs",
-    "dev": "next dev",
+    "dev": "next dev -p 3001",
     "prebuild": "node scripts/build-chat-prompt.mjs",
     "build": "next build",
     "build-chat-prompt": "node scripts/build-chat-prompt.mjs",
+    "check-chat": "node scripts/check-chat.mjs",
     "start": "next start",
     "lint": "next lint",
     "pretypecheck": "node scripts/build-chat-prompt.mjs",
@@ -31,8 +32,8 @@
     "next": "14.2.35",
     "react": "^18",
     "react-dom": "^18",
-    "resend": "^6.4.2",
-    "zod": "^4.3.6"
+    "resend": "^6.51.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.2",

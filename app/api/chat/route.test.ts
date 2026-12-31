@@ -13,7 +13,7 @@ vi.mock('@/server/utils/rateLimiter', async (importOriginal) => {
   return { ...actual, checkChatRateLimit, checkChatDailyLimit };
 });
 vi.mock('@/server/services/chatAssistant.service', () => ({ getChatReply }));
-// Keep the real isNoAnswerResponse so tests exercise the answered heuristic.
+// Keep the real classifyReply so tests exercise the answered heuristic.
 vi.mock('@/server/services/chatLog.service', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/server/services/chatLog.service')>();
   return { ...actual, logChatMessage };
@@ -167,6 +167,7 @@ describe('POST /api/chat', () => {
       ts: expect.any(String),
       question: 'What are you working on?',
       answered: true,
+      outcome: 'answered',
     });
   });
 
@@ -184,8 +185,19 @@ describe('POST /api/chat', () => {
       expect.objectContaining({
         question: 'What is her favorite color?',
         answered: false,
+        outcome: 'unanswered',
       })
     );
+  });
+
+  it.each([
+    ["I stick to Laura’s work here, but you can ask her [here](/contact).", 'redirected'],
+    ["She built Eco Pass. I don't have information on Kafka.", 'partial'],
+  ])('logs incomplete responses separately: %s', async (reply, outcome) => {
+    checkChatRateLimit.mockResolvedValue(allowedRateLimit);
+    getChatReply.mockResolvedValue({ reply });
+    await POST(makeRequest({ messages: [{ role: 'user', content: 'Tell me more' }] }));
+    expect(logChatMessage).toHaveBeenCalledWith(expect.objectContaining({ answered: false, outcome }));
   });
 
   it('does not log rate-limited or invalid requests', async () => {

@@ -20,20 +20,24 @@ export type ChatLogEntry = {
   ts: string; // ISO timestamp
   question: string;
   answered: boolean;
+  outcome?: ReplyOutcome; // Historical entries only have the boolean.
 };
 
-/**
- * True when the reply is one of the canned "I can't answer that" responses:
- * the fallback mandated by chat/system-prompt.md for knowledge gaps,
- * or the empty-reply fallback in
- * chatAssistant.service.ts. Substring match, since the model may append to
- * the canned phrasing.
- */
-export function isNoAnswerResponse(reply: string): boolean {
-  return (
-    reply.includes("I'm not sure about that one") ||
-    reply.includes("I don't have an answer for that one")
-  );
+type ReplyOutcome = 'answered' | 'partial' | 'redirected' | 'unanswered';
+
+// Heuristic for reviewing the question log. Keep these phrases in sync with
+// chat/system-prompt.md. A contact link alone doesn't imply a missing answer.
+export function classifyReply(reply: string): ReplyOutcome {
+  const text = reply.trim().replace(/[‘’]/g, "'").toLowerCase();
+  if (!text || /i'm not sure about that one|i don't have an answer for that one/.test(text)) {
+    return 'unanswered';
+  }
+  const gap = text.search(/i don't have (?:a year count|information)|i can't confirm/);
+  if (gap >= 0) return gap === 0 ? 'unanswered' : 'partial';
+
+  const redirect = text.search(/i stick to laura's work|that's a little outside my lane|laura can discuss|you can ask laura directly|you can reach laura \[here\]/);
+  if (redirect >= 0) return redirect === 0 ? 'redirected' : 'partial';
+  return 'answered';
 }
 
 // One round trip. Entries are JSON from Date#toISOString, so the timestamp

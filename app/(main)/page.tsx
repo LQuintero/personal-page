@@ -11,7 +11,7 @@ const listItems: ListItemProps[] = [
   {
     item: {
       id: 'linkedin',
-      icon: <FontAwesomeIcon id="linkedin" icon={faLinkedin} className={ITEM_ICON_CLASSES_SHORT} />,
+      icon: <FontAwesomeIcon icon={faLinkedin} className={ITEM_ICON_CLASSES_SHORT} />,
       uri: siteConfig.social.linkedin,
       openInNewTab: true
     },
@@ -21,7 +21,7 @@ const listItems: ListItemProps[] = [
   {
     item: {
       id: 'github',
-      icon: <FontAwesomeIcon id="github" icon={faSquareGithub} className={ITEM_ICON_CLASSES_SHORT} />,
+      icon: <FontAwesomeIcon icon={faSquareGithub} className={ITEM_ICON_CLASSES_SHORT} />,
       uri: siteConfig.social.github,
       openInNewTab: true
     },
@@ -31,11 +31,11 @@ const listItems: ListItemProps[] = [
   {
     item: {
       id: 'twitter',
-      icon: <FontAwesomeIcon id="twitter" icon={faSquareXTwitter} className={ITEM_ICON_CLASSES_SHORT} />,
+      icon: <FontAwesomeIcon icon={faSquareXTwitter} className={ITEM_ICON_CLASSES_SHORT} />,
       uri: siteConfig.social.twitter,
       openInNewTab: true
     },
-    tooltipText: 'Twitter',
+    tooltipText: 'X',
     tooltipPosition: TOOLTIP_POSITION
   },
 ];

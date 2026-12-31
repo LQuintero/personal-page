@@ -1,9 +1,10 @@
 'use client';
 
 const SUGGESTED_QUESTIONS = [
-  'What has Laura led?',
   'What has Laura built from 0→1?',
+  'How does Laura build with AI?',
   "What's Laura's strongest technical work?",
+  'What has Laura led?',
 ] as const;
 
 const styles = {
@@ -11,8 +12,8 @@ const styles = {
     'pointer-events-auto mt-2.5 mx-auto flex w-full min-w-0 max-w-full list-none flex-wrap items-center justify-center gap-1.5 p-0',
   item: 'min-w-0 max-w-full',
   pill:
-    'max-w-full rounded-full border border-black/15 dark:border-white/15 bg-transparent px-2 py-0.5 ' +
-    'font-mono text-[10px] leading-tight text-center whitespace-normal break-words text-black/50 dark:text-white/50 ' +
+    'max-w-full rounded-full border border-black/15 dark:border-white/15 bg-transparent px-2.5 py-1 ' +
+    'font-mono text-xs leading-tight text-center whitespace-normal break-words text-black/70 dark:text-white/70 ' +
     'transition-[color,border-color] duration-150 ' +
     'hover:border-black/30 hover:text-gray-900 dark:hover:border-white/35 dark:hover:text-white ' +
     'focus-visible:border-black/30 focus-visible:text-gray-900 dark:focus-visible:border-white/35 dark:focus-visible:text-white ' +

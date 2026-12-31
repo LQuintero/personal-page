@@ -1,8 +1,8 @@
 import { LinkButtonProps } from '@/client/types/LinkButtonProps';
 
-export default function LinkButton({ id, uri, label, icon, openInNewTab }: LinkButtonProps) {
+export default function LinkButton({ id, uri, label, ariaLabel, icon, openInNewTab }: LinkButtonProps) {
   const target = openInNewTab ? '_blank' : '_self';
-  const ariaLabelDefault = label ? label : `Link to ${uri}`;
+  const accessibleName = ariaLabel ?? label ?? `Link to ${uri}`;
 
   return (
     <a
@@ -11,7 +11,7 @@ export default function LinkButton({ id, uri, label, icon, openInNewTab }: LinkB
       target={target}
       rel={openInNewTab ? 'noopener noreferrer' : undefined}
       className="flex items-center p-2 hover:scale-125 transition-transform"
-      aria-label={ariaLabelDefault}
+      aria-label={accessibleName}
     >
       {icon && <span aria-hidden="true">{icon}</span>}
       {label && <span className="ml-2">{label}</span>}

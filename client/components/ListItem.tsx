@@ -21,6 +21,7 @@ export default function ListItem({ item, tooltipText, tooltipPosition }: ListIte
         <LinkButton
           uri={item.uri}
           label={item.label}
+          ariaLabel={item.label ?? tooltipText}
           icon={item.icon}
           openInNewTab={item.openInNewTab}
         />

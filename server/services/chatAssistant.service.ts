@@ -3,7 +3,9 @@ import type { ChatMessage } from '@/shared/validators/chat.validator';
 
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
-const DEFAULT_MODEL = 'claude-haiku-4-5-20251001';
+// Chosen by comparing replies from `npm run check-chat`: it keeps to the facts
+// more closely than Haiku 4.5 did, and costs less.
+const DEFAULT_MODEL = 'claude-haiku-5-5';
 // A backstop, not the primary control on answer length — that's the
 // "Length" section in chat/system-prompt.md. This just guarantees a
 // runaway answer can't get too long even if the model ignores that
@@ -11,10 +13,21 @@ const DEFAULT_MODEL = 'claude-haiku-4-5-20251001';
 // should rarely hit it (an abrupt mid-sentence cutoff is worse than a
 // slightly-too-long answer, so don't set this too tight).
 const MAX_TOKENS = 600;
+// Newer models think before they answer, and thinking counts toward
+// max_tokens, so they need more room for the same length of reply.
+const MAX_TOKENS_WITH_THINKING = 2000;
 const REQUEST_TIMEOUT_MS = 15_000;
 
 function getModel(): string {
   return process.env.CHAT_MODEL || DEFAULT_MODEL;
+}
+
+function getLengthSettings(model: string) {
+  // Only send optional parameters to models with verified support.
+  if (model === DEFAULT_MODEL) {
+    return { max_tokens: MAX_TOKENS_WITH_THINKING, output_config: { effort: 'low' } };
+  }
+  return { max_tokens: model.startsWith('claude-haiku-4-5') ? MAX_TOKENS : MAX_TOKENS_WITH_THINKING };
 }
 
 function getApiKey(): string {
@@ -39,6 +52,7 @@ export interface GetChatReplyResult {
 export async function getChatReply(messages: ChatMessage[]): Promise<GetChatReplyResult> {
   try {
     const apiKey = getApiKey();
+    const model = getModel();
 
     const response = await fetch(ANTHROPIC_API_URL, {
       method: 'POST',
@@ -49,8 +63,8 @@ export async function getChatReply(messages: ChatMessage[]): Promise<GetChatRepl
         'anthropic-version': ANTHROPIC_VERSION,
       },
       body: JSON.stringify({
-        model: getModel(),
-        max_tokens: MAX_TOKENS,
+        model,
+        ...getLengthSettings(model),
         system: SYSTEM_PROMPT,
         messages: messages.map(({ role, content }) => ({ role, content })),
       }),

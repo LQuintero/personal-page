@@ -5,5 +5,7 @@ export interface LinkButtonProps {
   icon?: ReactNode;
   uri: string;
   label?: string;
+  /** Accessible name for icon-only links. */
+  ariaLabel?: string;
   openInNewTab?: boolean;
 }

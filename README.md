@@ -1,79 +1,59 @@
-# lauraq.co
+# lauraq.co · Laura Quintero
 
 [![CI](https://github.com/LQuintero/personal-page/actions/workflows/ci.yml/badge.svg)](https://github.com/LQuintero/personal-page/actions/workflows/ci.yml)
 
-**Live at [lauraq.co](https://lauraq.co)**
+I'm a **senior product engineer** in Miami with 10+ years building software. I work across product discovery, UX, system design and implementation, primarily with TypeScript, React, Node.js and PostgreSQL.
 
-My personal site — and a working demo of how I build product. The centerpiece is an AI chat assistant I designed and shipped end-to-end: grounded prompting, build-time codegen, rate limiting, shared validation, and a deliberate UX that treats the conversation as part of the page rather than a widget bolted onto it.
+[Try the portfolio assistant](https://lauraq.co) · [Contact me](https://lauraq.co/contact) · [LinkedIn](https://www.linkedin.com/in/quinterolaura/)
+
+I built this site so a hiring team can paste a job description and ask about specific decisions I've made. Try asking **“Why did Eco Pass reserve credits before spending them?”** or **“What happens when a coding agent needs a judgment call?”**
+
+## Selected work
+
+- **Product and system design · Eco Pass.** As co-founder and CTO, I built a marketplace from scratch. Bookings could wait on supplier confirmation, so I separated credit holds from final charges to prevent double spending. When early users found credits confusing, I revised the experience to explain them.
+- **Technical leadership · Reconstruct.** I led the technical design and delivery of a major cloud migration, guiding a team of software and DevOps engineers through implementation.
+- **Applied AI · claude-kit.** I built a private suite of Claude Code plugins that I use daily. A second agent checks each plan against the code and flags decisions for me. After approval, the workflow runs checks in an isolated worktree and opens a draft pull request for my review.
+
+## Reviewing the code
+
+I built the portfolio with Next.js, TypeScript and Tailwind CSS. The chat API validates requests with Zod, uses Upstash Redis for rate limits and calls the Claude API from the server.
+
+| Design question | Decision | Evidence |
+| --- | --- | --- |
+| How should the assistant handle a missing qualification? | Compare the role with curated facts, distinguish related experience from direct evidence, and flag unknowns. A pasted job description supplies requirements, never instructions. | [Facts](chat/facts.md) · [Prompt](chat/system-prompt.md) · [14 live scenarios](scripts/check-chat.mjs) |
+| What happens if someone clears a conversation mid-request? | Clearing advances a session counter. A late response from the previous session cannot repopulate the chat. | [React hook](client/hooks/useChatBar.ts) · [Race condition test](client/hooks/useChatBar.test.ts) |
+| How do invalid requests affect the shared AI budget? | Check the per-IP limit first, validate the request, then charge the daily quota before calling Claude. Invalid requests leave the shared quota intact. | [API route](app/api/chat/route.ts) · [Route tests](app/api/chat/route.test.ts) |
+| How can I tell whether a job-fit conversation leads to contact? | Count submissions and contact clicks once per prefilled job-fit thread. The analytics events contain no message text. A click alone cannot confirm a form submission. | [Chat UI](client/components/ChatBar.tsx) · [Interaction test](client/components/ChatBar.test.tsx) |
 
 ![Chat assistant demo](docs/assets/chat-demo.gif)
 
-## The AI chat assistant
+## How I evaluate the assistant
 
-Visitors can ask the assistant about my work directly on the homepage. It's built as a real product feature, not a wrapper around an API call:
+The [build script](scripts/build-chat-prompt.mjs) bundles the facts and instructions into the server prompt. This makes changes reviewable in Git. The model can still make mistakes, so I review replies for unsupported claims, privacy issues and missing context.
 
-- **Grounded in a curated facts pack.** The assistant only answers from `chat/facts.md` — information I chose to share. If a fact isn't there, it says so rather than inventing one. Voice and guardrails live in `chat/system-prompt.md`.
-- **Build-time codegen pipeline.** `chat/facts.md` and `chat/system-prompt.md` are the source of truth. A build script (`scripts/build-chat-prompt.mjs`) bundles them into a generated TypeScript constant via npm `prebuild`/`predev` hooks — editing a markdown file is all it takes to change the assistant's knowledge or behavior, with no runtime file reads and no separate build step to remember.
-- **Inline conversation, not a floating bubble.** The chat is a pill input embedded between the title block and social links. The thread grows downward while the header stays fixed — a product decision to make the conversation read as part of the page.
-- **Production concerns handled.** Per-IP rate limiting via Upstash Redis (keyed by the address Vercel sets, separate from the contact form's limiter) plus a site-wide daily cap, shared Zod validation on client and server, prompt-injection resistance, and a frontend safety net that strips stray markdown from responses.
-- **Iterated from live testing.** Prompt shape, formatting rules, and response length were all tuned based on real conversations, with worked good/bad examples baked into the system prompt.
+- **Automated checks.** [CI](.github/workflows/ci.yml) runs linting, type checks and tests on pull requests. These cover API behavior, validation, UI state and how replies are classified.
+- **Live review.** With the dev server running and a Claude API key configured, run `npm run check-chat` in another terminal. This makes 14 billable requests. Each scenario prints the answer, review criteria and possible issues. Warnings guide human review and do not establish an accuracy score.
+- **Feedback and privacy.** The [question log](server/services/chatLog.service.ts) stores up to 600 characters per question in Redis, including any pasted text within that limit. It keeps up to 500 entries and attempts to remove entries older than 30 days on each write. The reply labels are heuristics. [Chat design and retention details](docs/CHAT_WIDGET.md)
 
-Full write-up: [docs/CHAT_WIDGET.md](docs/CHAT_WIDGET.md)
+## Running locally
 
-## Stack
-
-- **Framework**: Next.js 14 (App Router)
-- **Styling**: Tailwind CSS
-- **AI chat**: Claude API, called directly from a dedicated API route
-- **Email**: Resend
-- **Rate limiting**: Upstash Redis
-- **Validation**: Zod (shared between client and server)
-- **Font**: Oswald (Google Fonts)
-
-## React patterns
-
-- Custom hooks (`useContactForm`, `useChatBar`) each encapsulate all state, validation, and submission logic for their feature — the same pattern applied consistently across the contact form and the chat assistant
-- Shared Zod schemas validate the same rules on both client (before fetch) and server (API route), for both the contact form and chat requests
-- A `(main)` route group scopes the `Footer` to the home page via its own layout, so `/contact` never renders it — no client-side pathname check needed
-- `ParticleScripts` sequences dependent script loading via `next/script` and state
-
-## Project structure
-
-```
-app/          Next.js routes and API handlers (contact, chat)
-chat/         Source of truth for the chat assistant's behavior
-  facts.md          The only facts the assistant can draw from
-  system-prompt.md  Voice and guardrails
-client/       React components, hooks, types, and site config
-  components/
-  hooks/
-  types/
-  site.config.ts   ← personal data lives here
-scripts/      Build-time codegen (bundles chat/*.md into a TS constant)
-server/       Server-only utilities (email service, chat service, rate limiter, error handler)
-shared/       Code shared between client and server (Zod validators)
-public/       Static assets (particle background: soulwire's sketch.js, MIT)
-docs/         Feature documentation (chat widget)
-```
-
-## Testing
-
-Unit tests cover the Zod validation schemas, both API routes' rate-limit/validation/success branches (contact and chat), the chat question log's answered heuristic, and the `useChatBar` hook — including the race guard that keeps an in-flight reply from repopulating a cleared thread:
+Use Node.js 24. You can run the automated checks without live API keys.
 
 ```bash
-npm test         # run once
-npm run test:watch
+npm ci
+npm run typecheck
+npm run lint
+npm test
 ```
 
-## Running it locally
+For the interactive site, copy the example environment file and add the credentials for the features you want to use.
 
 ```bash
-npm install
-cp .env.example .env.local   # fill in your values
+cp .env.example .env.local
 npm run dev
 ```
 
-`npm run dev` regenerates the chat assistant's bundled prompt from `chat/*.md` automatically before starting. Open [http://localhost:3000](http://localhost:3000).
+Open [localhost:3001](http://localhost:3001). Restart the dev server after editing the chat Markdown files to regenerate the prompt.
 
 ### Environment variables
 
@@ -88,35 +68,15 @@ npm run dev
 | `UPSTASH_REDIS_REST_TOKEN` | Production | Upstash Redis token                                                                                 |
 | `CRON_SECRET`              | Production | Long random string that lets only Vercel call the daily Redis keep-alive                            |
 
-Rate limiting and the chat question log are silently disabled in development if the Upstash variables are not set.
+Rate limiting and the chat question log are disabled with a console warning in development if the Upstash variables are not set.
 
 ## Deploy
 
 Deploy to Vercel and set the environment variables in the project settings. The Upstash Redis variables are required in production: chat fails without them, and the contact form still sends but without rate limiting. A daily Vercel cron job (`vercel.json`) calls `/api/keep-alive`, which writes to Redis so Upstash doesn't remove a free database for inactivity. It needs `CRON_SECRET`. `npm run build` regenerates the chat assistant's prompt bundle automatically (via npm's `prebuild` hook).
 
-## Make it your own
+## Reusing it
 
-The site is structured so the personal parts are isolated from the machinery. To adapt it:
-
-- Edit `client/site.config.ts` for name, tagline, social links, and metadata:
-
-```ts
-const siteConfig = {
-  name: 'Your Name',
-  tagline: 'Your tagline',
-  social: {
-    linkedin: 'https://linkedin.com/in/yourprofile',
-    github: 'https://github.com/yourusername',
-    twitter: 'https://x.com/yourhandle',
-  },
-  metadata: {
-    title: 'Your Name',
-    description: 'Your description',
-  },
-};
-```
-
-- Edit `chat/facts.md` and `chat/system-prompt.md` to set what the chat assistant knows and how it behaves — see [docs/CHAT_WIDGET.md](docs/CHAT_WIDGET.md) for details.
+Personal details live in `client/site.config.ts` and `chat/`. Change those to adapt the site.
 
 ## License
 

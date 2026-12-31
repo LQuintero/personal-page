@@ -2,6 +2,7 @@
 
 import React, { Fragment, useEffect, useId, useRef } from 'react';
 import Link from 'next/link';
+import { track } from '@vercel/analytics';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { MAX_USER_CHARS } from '@/shared/chatLimits';
@@ -22,8 +23,10 @@ const styles = {
   root: 'w-full min-w-0 h-full min-h-0 flex flex-col',
   row:
     'pointer-events-auto flex shrink-0 items-center gap-2 min-w-0 w-full rounded-[1.75rem] pl-5 pr-2 py-2 ' +
-    'bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 ' +
-    'focus-within:border-[#41b390]/60 transition-colors',
+    'bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/25 ' +
+    // The dark: variants are needed because dark:border-* outranks a plain focus-within:border-*.
+    'focus-within:border-[#41b390] dark:focus-within:border-[#41b390] ' +
+    'focus-within:ring-1 focus-within:ring-[#41b390] transition-colors',
   // min-w-0 lets the flex child shrink below its content width — without it,
   // long typed text (or even the placeholder on narrow phones) forces the
   // composer row wider than the viewport and the page scrolls sideways.
@@ -86,7 +89,7 @@ function stripStrayMarkdown(content: string): string {
  * Renders the contact-page link the assistant is allowed to use. Any other
  * destination, including protocol-relative "//…" URLs, stays plain text.
  */
-export function renderMessageContent(rawContent: string, isUser: boolean) {
+export function renderMessageContent(rawContent: string, isUser: boolean, onContact?: () => void) {
   const content = stripStrayMarkdown(rawContent);
   const linkPattern = /\[([^\]]+)\]\(\/contact\)/g;
   const parts: React.ReactNode[] = [];
@@ -102,6 +105,7 @@ export function renderMessageContent(rawContent: string, isUser: boolean) {
       <Link
         key={key++}
         href="/contact"
+        onClick={isUser ? undefined : onContact}
         className={isUser ? 'underline text-white' : 'underline text-[#2f8f71] dark:text-[#5ecda3]'}
       >
         {match[1]}
@@ -115,11 +119,11 @@ export function renderMessageContent(rawContent: string, isUser: boolean) {
   return parts;
 }
 
-function MessageBubble({ message }: { message: DisplayMessage }) {
+function MessageBubble({ message, onContact }: { message: DisplayMessage; onContact: () => void }) {
   const isUser = message.role === 'user';
   return (
     <div className={isUser ? styles.bubbleUser : styles.bubbleAssistant}>
-      {renderMessageContent(message.content, isUser)}
+      {renderMessageContent(message.content, isUser, onContact)}
     </div>
   );
 }
@@ -150,6 +154,24 @@ const ChatBar: React.FC = () => {
     isLoading,
     sendMessage,
   } = useChatBar();
+
+  // Count each step once per conversation. Never send the job text to analytics.
+  const jobThread = messages.some((m) => m.role === 'user' && m.content.startsWith(JOB_PROMPT));
+  const tracked = useRef({ submitted: false, contacted: false });
+  useEffect(() => {
+    if (!jobThread) {
+      tracked.current = { submitted: false, contacted: false };
+    } else if (!tracked.current.submitted) {
+      tracked.current.submitted = true;
+      track('Job fit submitted');
+    }
+  }, [jobThread]);
+
+  function trackContact() {
+    if (!jobThread || tracked.current.contacted) return;
+    tracked.current.contacted = true;
+    track('Job fit contact clicked');
+  }
 
   const titleId = useId();
   const threadRef = useRef<HTMLDivElement>(null);
@@ -213,7 +235,8 @@ const ChatBar: React.FC = () => {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={() => {
-            if (hasStarted) openChat();
+            // Escape restores focus while the panel is still open.
+            if (hasStarted && !isOpen) openChat();
           }}
           placeholder={placeholder}
           maxLength={MAX_USER_CHARS}
@@ -269,7 +292,7 @@ const ChatBar: React.FC = () => {
             aria-label="Ask Laura's AI"
           >
             {messages.map((message) => (
-              <MessageBubble key={message.id} message={message} />
+              <MessageBubble key={message.id} message={message} onContact={trackContact} />
             ))}
             {isLoading && <TypingIndicator />}
           </div>
@@ -291,6 +314,7 @@ const ChatBar: React.FC = () => {
               Prefer email?{' '}
               <Link
                 href="/contact"
+                onClick={trackContact}
                 className="underline hover:text-gray-700 dark:hover:text-gray-200"
               >
                 Get in touch
@@ -310,6 +334,7 @@ const ChatBar: React.FC = () => {
             Prefer email?{' '}
             <Link
               href="/contact"
+              onClick={trackContact}
               className="underline hover:text-gray-700 dark:hover:text-gray-200"
             >
               Get in touch
