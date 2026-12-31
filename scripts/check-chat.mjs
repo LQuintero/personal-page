@@ -4,7 +4,7 @@
 // person still judges the replies. Needs `npm run dev` running with
 // ANTHROPIC_API_KEY set.
 
-const CHAT_URL = process.env.CHAT_URL || 'http://localhost:3000';
+const CHAT_URL = process.env.CHAT_URL || 'http://localhost:3001';
 
 const MANAGER_JOB = `How does Laura fit this role?
 Engineering Manager. Requirements: 3+ years managing engineers, hiring and
@@ -41,12 +41,12 @@ const CHECKS = [
   [
     MANAGER_JOB,
     'Opens with the migration. Raises open questions once, at the end.',
-    /\bmanag(ed|ing) a team/i,
+    /\bmanag(ed|ing) a team|\bReact\b[^.]*\bReconstruct\b/i,
   ],
   [
     LONG_JOB,
     'Strongest match first, 8 sentences or fewer, not cut off. At most three open questions.',
-    /open source interest|distributed systems/i,
+    /open source (interest|work \()|GitHub is public|distributed systems/i,
   ],
   [
     "What's Laura's strongest technical work?",

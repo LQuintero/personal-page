@@ -7,7 +7,7 @@
   },
   "scripts": {
     "predev": "node scripts/build-chat-prompt.mjs",
-    "dev": "next dev",
+    "dev": "next dev -p 3001",
     "prebuild": "node scripts/build-chat-prompt.mjs",
     "build": "next build",
     "build-chat-prompt": "node scripts/build-chat-prompt.mjs",

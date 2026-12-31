@@ -95,7 +95,7 @@ cp .env.example .env.local   # fill in your values
 npm run dev
 ```
 
-`npm run dev` regenerates the chat assistant's bundled prompt from `chat/*.md` automatically before starting. Open [http://localhost:3000](http://localhost:3000).
+`npm run dev` regenerates the chat assistant's bundled prompt from `chat/*.md` automatically before starting. Open [http://localhost:3001](http://localhost:3001).
 
 ### Environment variables
 
