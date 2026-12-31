@@ -235,7 +235,8 @@ const ChatBar: React.FC = () => {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={() => {
-            if (hasStarted) openChat();
+            // Escape restores focus while the panel is still open.
+            if (hasStarted && !isOpen) openChat();
           }}
           placeholder={placeholder}
           maxLength={MAX_USER_CHARS}

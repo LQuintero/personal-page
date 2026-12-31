@@ -36,6 +36,29 @@ describe('renderMessageContent', () => {
 });
 
 describe('ChatBar composer', () => {
+  it('collapses on one Escape from a reply and restores focus without reopening', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ ok: true, reply: 'Ask Laura [here](/contact).' }),
+    }));
+    Element.prototype.scrollTo = vi.fn();
+    render(createElement(ChatBar));
+
+    const box = screen.getByRole('textbox');
+    fireEvent.change(box, { target: { value: 'Tell me more' } });
+    fireEvent.keyDown(box, { key: 'Enter' });
+    const link = await screen.findByRole('link', { name: 'here' });
+    link.focus();
+    fireEvent.keyDown(link, { key: 'Escape' });
+
+    expect(document.activeElement).toBe(box);
+    expect(box.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('log')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show conversation' }));
+    expect(screen.getByRole('link', { name: 'here' })).toBeTruthy();
+  });
+
   it('prefills a job-fit question and keeps the pasted line breaks', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
