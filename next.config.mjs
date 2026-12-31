@@ -1,7 +1,10 @@
-/** @type {import('next').NextConfig} */
+// Next.js uses eval for hot reload in development. Without it React never
+// starts locally. Production keeps eval blocked.
+const devScriptSources = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  `script-src 'self' 'unsafe-inline'${devScriptSources} https://va.vercel-scripts.com`,
   "style-src 'self' 'unsafe-inline'",
   "connect-src 'self' https://vitals.vercel-insights.com https://vercel-insights.com",
   "frame-ancestors 'none'",
@@ -15,6 +18,7 @@ const securityHeaders = [
   { key: 'Content-Security-Policy', value: contentSecurityPolicy },
 ];
 
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
     return [
